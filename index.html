@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Космос — 3D-атлас Harness 3D</title>
+  <meta name="description" content="Солнечная система, планеты, Млечный Путь и магнитосфера Земли в интерактивных 3D-сценах Harness 3D.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Космос — 3D-атлас Harness 3D">
+  <meta property="og:description" content="Не картинка, а расчёт: орбиты, планеты, чёрная дыра и магнитосфера в браузере.">
+  <meta property="og:url" content="https://yunusovt983-art.github.io/3d_cosmos/">
+  <meta property="og:image" content="https://yunusovt983-art.github.io/3d_cosmos/cosmos/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Космос, который считается — 3D-атлас Harness 3D.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Космос — 3D-атлас Harness 3D">
+  <meta name="twitter:description" content="Не картинка, а расчёт: орбиты, планеты, чёрная дыра и магнитосфера в браузере.">
+  <meta name="twitter:image" content="https://yunusovt983-art.github.io/3d_cosmos/cosmos/og.jpg">
+  <link rel="canonical" href="https://yunusovt983-art.github.io/3d_cosmos/">
+  <meta name="theme-color" content="#05060c">
+  <link rel="icon" href="cosmos/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Onest:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cosmos/cosmos.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Harness 3D Космос — наверх">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="4.4" fill="currentColor"/>
+        <ellipse cx="16" cy="16" rx="13" ry="5.2" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(-24 16 16)"/>
+        <circle cx="27.2" cy="9.6" r="1.7" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">HARNESS 3D</span>
+      <span class="brand__badge">КОСМОС</span>
+    </a>
+    <nav class="topnav" aria-label="Разделы космоса">
+      <a href="#system">Система</a>
+      <a href="#planets">Планеты</a>
+      <a href="#deep">Галактика</a>
+      <a href="#magnetosphere">Магнитосфера</a>
+    </nav>
+    <a class="topbar__repo" href="https://github.com/yunusovt983-art/3d_cosmos" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>3D-атлас · Harness 3D</p>
+          <h1 id="hero-title"><span>Космос,</span> <span>который</span> <em>считается.</em></h1>
+          <p class="lead">Солнечная система, планеты, Млечный Путь и магнитосфера Земли. Не ролик: сцены, в которых можно менять дату, масштаб и точку зрения.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="solar.html">Открыть систему
+              <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3.5 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="galaxy.html">К галактике <span aria-hidden="true">↗</span></a>
+          </div>
+          <dl class="hero__stats">
+            <div><dt>тел в расчёте</dt><dd>9</dd></div>
+            <div><dt>окно эфемерид</dt><dd>±180 лет</dd></div>
+            <div><dt>порядков масштаба</dt><dd>10</dd></div>
+            <div><dt>путь Солнца</dt><dd>250 млн лет</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__scene">
+          <div class="orrery" role="img" aria-label="Схематичная анимированная карта орбит Солнечной системы">
+            <svg class="orrery__svg" viewBox="0 0 660 580" aria-hidden="true" focusable="false">
+              <defs>
+                <radialGradient id="orrery-glow">
+                  <stop offset="0" stop-color="#ffae48" stop-opacity=".32"/>
+                  <stop offset=".34" stop-color="#ff8d35" stop-opacity=".12"/>
+                  <stop offset="1" stop-color="#ff8d35" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="330" cy="290" r="235" fill="url(#orrery-glow)"/>
+              <g id="orrery-system" transform="rotate(-16 330 290)">
+                <g id="orbit-lines"></g>
+                <image class="orrery__sun" href="cosmos/orb-sun.webp" x="290" y="250" width="80" height="80"/>
+                <g id="orbit-bodies"></g>
+              </g>
+            </svg>
+          </div>
+          <p class="orrery__note">Схема орбит · не расчёт</p>
+        </div>
+      </div>
+      <a class="hero__scroll" href="#system">Смотреть разделы <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="section system" id="system" aria-labelledby="system-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="chapter"><span>01</span> Солнечная система</p>
+            <h2 id="system-title">Орбиты, которые двигаются по Ньютону.</h2>
+          </div>
+          <p class="section-lead">Девять тел, гравитация с поправкой ОТО Солнца и интегратор Йошида-6. Меняйте дату — и планеты переходят на новую орбиту.</p>
+        </div>
+
+        <div class="system__layout">
+          <figure class="scene-visual" data-reveal>
+            <img src="cosmos/solar-feature.webp" width="915" height="628" alt="3D-сцена Солнечной системы: орбиты планет, эллипсы, подписи и выбранный Сатурн" loading="lazy">
+            <figcaption>Сцена solar.html · 19.12.2026 · сжатый масштаб · выбран Сатурн</figcaption>
+          </figure>
+          <div class="system__side" data-reveal>
+            <p>Честный масштаб — или сжатый, чтобы увидеть окраины. Можно включить спутники, пояс астероидов, эллипсы и оба фокуса, перемотать дату и посмотреть, как меняется орбита.</p>
+            <div class="spec-grid">
+              <div><strong>9</strong><span>тел: Солнце и восемь планет</span></div>
+              <div><strong>±180</strong><span>лет эфемерид вокруг J2000</span></div>
+              <div><strong>≤0,5</strong><span>суток — шаг интегратора</span></div>
+              <div><strong>1PN</strong><span>поправка ОТО Солнца</span></div>
+            </div>
+            <a class="btn btn--primary" href="solar.html">Открыть Солнечную систему <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section planets" id="planets" aria-labelledby="planets-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="chapter"><span>02</span> Планеты и Луна</p>
+            <h2 id="planets-title">Девять сцен. У каждой — своя физика.</h2>
+          </div>
+          <p class="section-lead">От резонанса Меркурия 3:2 до колец Сатурна. У каждой сцены — свой расчёт, текстуры и границы применимости.</p>
+        </div>
+
+        <div class="planet-grid">
+          <a class="planet-card" href="planet-sun.html" style="--tint:#ffc369" data-reveal>
+            <span class="planet-card__num">01</span>
+            <span class="planet-card__orb"><img src="cosmos/orb-sun.webp" width="420" height="420" alt="" loading="lazy"></span>
+            <div class="planet-card__copy"><span class="planet-card__tag">Термоядерный центр</span><h3>Солнце</h3><span class="planet-card__desc">Корона, ветер Паркера и вращение по широте.</span></div>
+            <span class="planet-card__cta">Открыть сцену <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="planet-card" href="planet-mercury.html" style="--tint:#bfc4d4" data-reveal>
+            <span class="planet-card__num">02</span>
+            <span class="planet-card__orb"><img src="cosmos/orb-mercury.webp" width="420" height="420" alt="" loading="lazy"></span>
+            <div class="planet-card__copy"><span class="planet-card__tag">Резонанс 3:2</span><h3>Меркурий</h3><span class="planet-card__desc">Сутки длиной в два года и прецессия ОТО.</span></div>
+            <span class="planet-card__cta">Открыть сцену <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="planet-card" href="planet-venus.html" style="--tint:#deb56e" data-reveal>
+            <span class="planet-card__num">03</span>
+            <span class="planet-card__orb"><img src="cosmos/orb-venus.webp" width="420" height="420" alt="" loading="lazy"></span>
+            <div class="planet-card__copy"><span class="planet-card__tag">737 K под облаками</span><h3>Венера</h3><span class="planet-card__desc">Парник, суперротация и облака.</span></div>
+            <span class="planet-card__cta">Открыть сцену <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="planet-card" href="planet-mars.html" style="--tint:#ef9367" data-reveal>
+            <span class="planet-card__num">04</span>
+            <span class="planet-card__orb"><img src="cosmos/orb-mars.webp" width="420" height="420" alt="" loading="lazy"></span>
+            <div class="planet-card__copy"><span class="planet-card__tag">Фобос · Деймос</span><h3>Марс</h3><span class="planet-card__desc">Пыльное небо, полярные шапки и перелёт с Земли.</span></div>
+            <span class="planet-card__cta">Открыть сцену <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="planet-card" href="planet-jupiter.html" style="--tint:#eab884" data-reveal>
+            <span class="planet-card__num">05</span>
+            <span class="planet-card__orb"><img src="cosmos/orb-jupiter.webp" width="420" height="420" alt="" loading="lazy"></span>
+            <div class="planet-card__copy"><span class="planet-card__tag">Резонанс Лапласа</span><h3>Юпитер</h3><span class="planet-card__desc">Зональные ветры, Большое красное пятно, сияния.</span></div>
+            <span class="planet-card__cta">Открыть сцену <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="planet-card planet-card--ring" href="planet-saturn.html" style="--tint:#e2c893" data-reveal>
+            <span class="planet-card__num">06</span>
+            <span class="planet-card__orb"><img src="cosmos/orb-saturn.webp" width="420" height="420" alt="Сатурн с кольцами" loading="lazy"></span>
+            <div class="planet-card__copy"><span class="planet-card__tag">Кольца и тени</span><h3>Сатурн</h3><span class="planet-card__desc">Реальные радиусы, оптическая толщина и тени.</span></div>
+            <span class="planet-card__cta">Открыть сцену <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="planet-card" href="planet-uranus.html" style="--tint:#93e0e7" data-reveal>
+            <span class="planet-card__num">07</span>
+            <span class="planet-card__orb"><img src="cosmos/orb-uranus.webp" width="420" height="420" alt="" loading="lazy"></span>
+            <div class="planet-card__copy"><span class="planet-card__tag">Наклон 97,77°</span><h3>Уран</h3><span class="planet-card__desc">Планета на боку: 42 года полярного дня.</span></div>
+            <span class="planet-card__cta">Открыть сцену <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="planet-card" href="planet-neptune.html" style="--tint:#78adff" data-reveal>
+            <span class="planet-card__num">08</span>
+            <span class="planet-card__orb"><img src="cosmos/orb-neptune.webp" width="420" height="420" alt="" loading="lazy"></span>
+            <div class="planet-card__copy"><span class="planet-card__tag">−1430 км/ч</span><h3>Нептун</h3><span class="planet-card__desc">Самые быстрые ветры, Тритон и планета «на кончике пера».</span></div>
+            <span class="planet-card__cta">Открыть сцену <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="planet-card" href="planet-moon.html" style="--tint:#d0d1dd" data-reveal>
+            <span class="planet-card__num">09</span>
+            <span class="planet-card__orb"><img src="cosmos/orb-moon.webp" width="420" height="420" alt="" loading="lazy"></span>
+            <div class="planet-card__copy"><span class="planet-card__tag">Приливный захват</span><h3>Луна</h3><span class="planet-card__desc">Либрации, фазы, приливы и медленное удаление.</span></div>
+            <span class="planet-card__cta">Открыть сцену <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+        <p class="footnote">Сферы на карточках собраны из тех же текстур, что и 3D-сцены. Цифры и подписи — из расчётов и источников на страницах.</p>
+      </div>
+    </section>
+
+    <section class="section deep" id="deep" aria-labelledby="deep-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="chapter"><span>03</span> Глубокий космос и Земля</p>
+            <h2 id="deep-title">От Млечного Пути до магнитосферы.</h2>
+          </div>
+          <p class="section-lead">Десять порядков масштаба — и обратно к Земле. Обе сцены считают физику, а не только рисуют.</p>
+        </div>
+
+        <div class="deep-grid">
+          <a class="deep-card" id="galaxy" href="galaxy.html" data-reveal>
+            <figure class="deep-card__media"><img src="cosmos/galaxy-feature.webp" width="915" height="628" alt="3D-сцена Млечного Пути: спиральные рукава, перемычка и путь Солнца" loading="lazy"></figure>
+            <div class="deep-card__body">
+              <span class="deep-card__label">Галактика · 10 порядков</span>
+              <h3>Млечный Путь и Sgr A*</h3>
+              <span class="deep-card__desc">Четыре рукава, путь Солнца за ±250 млн лет и тень чёрной дыры: уравнение фотонной орбиты, линзирование, доплеровский диск.</span>
+              <span class="deep-card__cta">К галактике <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a class="deep-card" id="magnetosphere" href="magnetosphere.html" data-reveal>
+            <figure class="deep-card__media"><img src="cosmos/magnetosphere-feature.webp" width="1440" height="900" alt="Солнечный ветер и магнитосфера Земли: ударная волна, линии поля и частицы" loading="lazy"></figure>
+            <div class="deep-card__body">
+              <span class="deep-card__label">Земля · 1 а.е.</span>
+              <h3>Магнитосфера и CME</h3>
+              <span class="deep-card__desc">Солнечный ветер, ударная волна, магнитопауза и сияния. Запустите вспышку: ядро считает Rust → WebAssembly.</span>
+              <span class="deep-card__cta">Открыть магнитосферу <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section method" id="method" aria-labelledby="method-title">
+      <div class="wrap method__grid">
+        <div data-reveal>
+          <p class="chapter"><span>04</span> Научная рамка</p>
+          <h2 id="method-title">Где расчёт,<br> а где — картинка.</h2>
+          <p class="section-lead">В сценах это разделено цветом подписей: бирюзовый — посчитано, янтарный — стилизация. Здесь коротко о главном.</p>
+          <p class="method__note">Красиво — не значит доказано. Границы видны на каждой сцене.</p>
+        </div>
+
+        <div class="method__cols" data-reveal>
+          <article class="method-card method-card--calc">
+            <p class="method-card__label">Расчёт</p>
+            <ul>
+              <li>Положения тел: Ньютон + 1PN, интегратор Йошида-6.</li>
+              <li>Орбиты и спутники: элементы Кеплера; кольца Сатурна — радиусы и оптическая толщина.</li>
+              <li>Тень Sgr A*: уравнение орбиты фотона, линзирование, доплеровский диск.</li>
+              <li>Магнитосфера: Шуэ, Фаррис–Рассел, DBM; ядро Rust → WebAssembly.</li>
+            </ul>
+          </article>
+          <article class="method-card method-card--art">
+            <p class="method-card__label">Стилизация</p>
+            <ul>
+              <li>Гранулы, протуберанцы и вспышки Солнца.</li>
+              <li>Цвет, облака, небо, закаты и поверхности.</li>
+              <li>Турбулентность диска, частицы и форма хвоста.</li>
+              <li>Сжатие расстояний и размеров — там, где это подписано.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <div>
+        <p class="site-footer__brand">HARNESS 3D <span>/ КОСМОС</span></p>
+        <p>Публичная витрина. Исходный код движка не публикуется.</p>
+      </div>
+      <div class="site-footer__links">
+        <a href="https://yunusovt983-art.github.io/3d_harness/">Общий атлас Harness 3D</a>
+        <a href="https://github.com/yunusovt983-art/3d_cosmos" target="_blank" rel="noopener">Репозиторий сайта <span aria-hidden="true">↗</span></a>
+        <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
+      </div>
+      <p class="colophon">Срез 19.12.2026 · сцены работают в браузере · three.js 0.160, KaTeX 0.16.11</p>
+    </div>
+  </footer>
+
+  <script src="cosmos/cosmos.js" defer></script>
+</body>
+</html>
