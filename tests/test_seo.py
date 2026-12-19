@@ -314,6 +314,35 @@ class SeoTests(unittest.TestCase):
             if name != "index.html":
                 self.assertIn(name, linked, f"index.html does not link to {name}")
 
+    def test_site_menu_leads_to_math_physics_and_carries_schema(self):
+        text = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<nav class="topnav"', text)
+        self.assertIn('href="#math-physics"', text)
+        details = re.search(r'<details[^>]*class="mobile-nav".*?</details>', text, re.S)
+        self.assertIsNotNone(details, "mobile-nav details menu is missing")
+        self.assertIn('href="#math-physics"', details.group(0))
+        navs = node_of(self.all_nodes["index.html"], "SiteNavigationElement")
+        self.assertTrue(navs, "index must describe its menu with SiteNavigationElement")
+        urls = set()
+        for nav in navs:
+            url = nav.get("url")
+            urls.update(url if isinstance(url, list) else [url])
+        self.assertIn(BASE + "#math-physics", urls)
+        for anchor in ("#system", "#planets", "#deep", "#magnetosphere"):
+            self.assertIn(BASE + anchor, urls)
+
+    def test_math_articles_are_nested_under_the_math_section(self):
+        for name in sorted(ARTICLE_PAGES):
+            crumbs = node_of(self.all_nodes[name], "BreadcrumbList")[0]
+            items = crumbs.get("itemListElement", [])
+            self.assertEqual(len(items), 3, f"{name}: expected a 3-level breadcrumb")
+            self.assertEqual(items[0].get("item"), BASE, f"{name}: first crumb must be the home page")
+            self.assertEqual(items[1].get("item"), BASE + "#math-physics", f"{name}: missing section crumb")
+            self.assertEqual(items[2].get("item"), canonical_for(name), f"{name}: last crumb must be self")
+            text = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn('aria-label="Хлебные крошки"', text)
+            self.assertIn('href="index.html#math-physics"', text)
+
     def test_fragment_links_resolve_and_ids_are_unique(self):
         for name in self.pages:
             text = (ROOT / name).read_text(encoding="utf-8")

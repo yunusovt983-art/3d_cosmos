@@ -21,6 +21,7 @@
 - У каждой страницы один `h1`, уникальные `title` и `description`, самоссылающийся `canonical`, `meta robots` с `max-image-preview:large`, Open Graph (Meta/Facebook) с `og:image` 1200×630 и Twitter Card. У каждой страницы своя обложка в `cosmos/og/`.
 - Микроразметка — JSON-LD Schema.org (формат, рекомендованный Google): `WebSite`, `Organization` и `CollectionPage` с `ItemList` на главной; `WebPage`, `BreadcrumbList` и `WebApplication` на сценах; `WebPage`, `BreadcrumbList` и `LearningResource` на трёх разборах по математической физике.
 - В `sitemap.xml` — все 16 страниц, `robots.txt` указывает на него. `404.html` отдаётся GitHub Pages и закрыт от индексации.
+- Навигация: меню в шапке, отдельное мобильное `<details>`-меню со всеми разделами и тремя разборами, кнопка «Математическая физика» в hero, видимые хлебные крошки статей и `SiteNavigationElement` в JSON-LD главной.
 - Регрессия: `python3 -m unittest discover -s tests -v`. Проверить разметку внешне можно через Google Rich Results Test и Schema Markup Validator.
 
 ## Локальный просмотр
