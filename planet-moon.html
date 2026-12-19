@@ -4,6 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Луна — приливный захват, либрации, фазы и приливы</title>
+  <meta name="description" content="3D-модель Луны: орбита из интегратора, приливный захват, либрации, фазы, приливы и удаление Луны на 3,8 см в год.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://yunusovt983-art.github.io/3d_cosmos/planet-moon.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Harness 3D">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Луна — приливный захват, либрации, фазы и приливы">
+  <meta property="og:description" content="3D-модель Луны: орбита из интегратора, приливный захват, либрации, фазы, приливы и удаление Луны на 3,8 см в год.">
+  <meta property="og:url" content="https://yunusovt983-art.github.io/3d_cosmos/planet-moon.html">
+  <meta property="og:image" content="https://yunusovt983-art.github.io/3d_cosmos/cosmos/og/planet-moon.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="3D-сцена Луны: кратеры, либрации и фазы">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Луна — приливный захват, либрации, фазы и приливы">
+  <meta name="twitter:description" content="3D-модель Луны: орбита из интегратора, приливный захват, либрации, фазы, приливы и удаление Луны на 3,8 см в год.">
+  <meta name="twitter:image" content="https://yunusovt983-art.github.io/3d_cosmos/cosmos/og/planet-moon.jpg">
+  <meta name="twitter:image:alt" content="3D-сцена Луны: кратеры, либрации и фазы">
 <meta name="claude:search" content="3D-Луна по эфемеридам Harness 3D: орбита из интегратора Йошиды-6 от контрольных точек nbody.rs с J2 Земли, вращение по модели IAU, фазы и либрации, приливный потенциал и равновесный прилив на Земле, удаление Луны 3,8 см/год и замедление суток.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -31,7 +50,7 @@ a{color:var(--accent)}
 .panel label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0}
 .panel input[type=range]{width:120px}
 .panel input[type=datetime-local]{background:#0008;color:#fff;border:1px solid #fff3;border-radius:6px;font:12px var(--mono);padding:2px 4px;width:100%}
-.panel h4{margin:8px 0 2px;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#a9a6b8}
+.panel h2{margin:8px 0 2px;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#a9a6b8}
 .panel .btns{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .panel button,.modes button{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 10px;font:500 12px var(--body);cursor:pointer}
 .panel button.on,.modes button.on{background:rgba(100,65,155,.9);border-color:#b497e6}
@@ -72,6 +91,108 @@ code{font:12.5px var(--mono)}
 </script>
 <style id="cosmos-layout-safety">html,body{overflow-x:hidden}.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding-bottom:.35em}</style>
   <link rel="icon" href="cosmos/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/#organization",
+      "name": "Harness 3D",
+      "url": "https://yunusovt983-art.github.io/3d_harness/",
+      "description": "Публичная витрина космического направления Harness 3D.",
+      "sameAs": [
+        "https://github.com/yunusovt983-art/3d_cosmos",
+        "https://github.com/yunusovt983-art/Harness_3D"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/#website",
+      "url": "https://yunusovt983-art.github.io/3d_cosmos/",
+      "name": "Космос — 3D-атлас Harness 3D",
+      "description": "3D-атлас космоса Harness 3D: Солнечная система, планеты и Луна, Млечный Путь с чёрной дырой Sgr A* и магнитосфера Земли. Не картинка — расчёт.",
+      "inLanguage": "ru-RU",
+      "publisher": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/planet-moon.html#webpage",
+      "url": "https://yunusovt983-art.github.io/3d_cosmos/planet-moon.html",
+      "name": "Луна — приливный захват, либрации, фазы и приливы",
+      "description": "3D-модель Луны: орбита из интегратора, приливный захват, либрации, фазы, приливы и удаление Луны на 3,8 см в год.",
+      "inLanguage": "ru-RU",
+      "isPartOf": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#website"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Луна"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://yunusovt983-art.github.io/3d_cosmos/cosmos/og/planet-moon.jpg",
+        "width": 1200,
+        "height": 630,
+        "caption": "3D-сцена Луны: кратеры, либрации и фазы"
+      },
+      "breadcrumb": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/planet-moon.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/planet-moon.html#app"
+      },
+      "dateModified": "2026-12-19",
+      "publisher": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/planet-moon.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Космос",
+          "item": "https://yunusovt983-art.github.io/3d_cosmos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Луна",
+          "item": "https://yunusovt983-art.github.io/3d_cosmos/planet-moon.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/planet-moon.html#app",
+      "name": "Луна",
+      "url": "https://yunusovt983-art.github.io/3d_cosmos/planet-moon.html",
+      "description": "3D-модель Луны: орбита из интегратора, приливный захват, либрации, фазы, приливы и удаление Луны на 3,8 см в год.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Любой браузер с WebGL",
+      "browserRequirements": "Требуется JavaScript и WebGL",
+      "isAccessibleForFree": true,
+      "inLanguage": "ru-RU",
+      "isPartOf": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#website"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Луна"
+      },
+      "dateModified": "2026-12-19",
+      "publisher": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#organization"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 <header>
@@ -85,14 +206,14 @@ code{font:12.5px var(--mono)}
   <div class="loading" id="loading">Загрузка контрольных точек и текстур…</div>
   <div class="hud" id="hud"></div>
   <div class="panel" id="panel">
-    <h4>Время</h4>
+    <h2>Время</h2>
     <input type="datetime-local" id="date" step="60">
     <div class="btns"><button id="now">Сейчас</button><button id="play">▶ Пуск</button><button id="back">−1 сут</button><button id="fwd">+1 сут</button></div>
     <label>Скорость, сут/с <input type="range" id="speed" min="-6" max="6" step="0.05" value="1"></label>
-    <h4>Земля</h4>
+    <h2>Земля</h2>
     <label>Прилив, цвет <input type="checkbox" id="tideColor" checked></label>
     <label>Горб ×10⁵ <input type="range" id="exag" min="0" max="8" step="0.1" value="3"></label>
-    <h4>Масштаб</h4>
+    <h2>Масштаб</h2>
     <label>Размер Луны × <span id="msOut">1</span><input type="range" id="mscale" min="1" max="8" step="1" value="1"></label>
   </div>
   <div class="modes" id="modes">

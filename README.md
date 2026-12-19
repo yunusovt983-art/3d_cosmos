@@ -10,8 +10,16 @@
 - Девять планетных сцен: [Солнце](planet-sun.html), [Меркурий](planet-mercury.html), [Венера](planet-venus.html), [Марс](planet-mars.html), [Юпитер](planet-jupiter.html), [Сатурн](planet-saturn.html), [Уран](planet-uranus.html), [Нептун](planet-neptune.html), [Луна](planet-moon.html).
 - [Галактика и чёрная дыра Sgr A*](galaxy.html).
 - [Магнитосфера Земли и солнечные вспышки](magnetosphere.html).
+- [Ядерные ракетные двигатели](nuclear-rocket.html) — математическая физика 0-D модели РД-0410: кинетика нейтронов, тепловой баланс H₂, сопло и тяга.
 
 На главной [index.html](index.html) — вход в атлас: интерактивная схема орбит, карточки миров, обзор сцен и границ расчёта.
+
+## SEO и микроразметка
+
+- У каждой страницы один `h1`, уникальные `title` и `description`, самоссылающийся `canonical`, `meta robots` с `max-image-preview:large`, Open Graph (Meta/Facebook) с `og:image` 1200×630 и Twitter Card. У каждой страницы своя обложка в `cosmos/og/`.
+- Микроразметка — JSON-LD Schema.org (формат, рекомендованный Google): `WebSite`, `Organization` и `CollectionPage` с `ItemList` на главной; `WebPage`, `BreadcrumbList` и `WebApplication` на сценах; `WebPage`, `BreadcrumbList` и `LearningResource` на разборе по ядерным двигателям.
+- В `sitemap.xml` — все 14 страниц, `robots.txt` указывает на него. `404.html` отдаётся GitHub Pages и закрыт от индексации.
+- Регрессия: `python3 -m unittest discover -s tests -v`. Проверить разметку внешне можно через Google Rich Results Test и Schema Markup Validator.
 
 ## Локальный просмотр
 

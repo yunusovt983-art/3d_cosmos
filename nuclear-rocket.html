@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ядерные ракетные двигатели — математическая физика | Harness 3D</title>
+  <meta name="description" content="Математическая физика ядерного ракетного двигателя: кинетика нейтронов, тепловой баланс водорода, сопло и тяга. Разбор РД-0410: 196 МВт, 910 с, 35,28 кН.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://yunusovt983-art.github.io/3d_cosmos/nuclear-rocket.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Harness 3D">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Ядерные ракетные двигатели — математическая физика | Harness 3D">
+  <meta property="og:description" content="Математическая физика ядерного ракетного двигателя: кинетика нейтронов, тепловой баланс водорода, сопло и тяга. Разбор РД-0410: 196 МВт, 910 с, 35,28 кН.">
+  <meta property="og:url" content="https://yunusovt983-art.github.io/3d_cosmos/nuclear-rocket.html">
+  <meta property="og:image" content="https://yunusovt983-art.github.io/3d_cosmos/cosmos/og/nuclear-rocket.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Математическая физика ядерных ракетных двигателей: кинетика нейтронов, баланс водорода и сопло РД-0410">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ядерные ракетные двигатели — математическая физика | Harness 3D">
+  <meta name="twitter:description" content="Математическая физика ядерного ракетного двигателя: кинетика нейтронов, тепловой баланс водорода, сопло и тяга. Разбор РД-0410: 196 МВт, 910 с, 35,28 кН.">
+  <meta name="twitter:image" content="https://yunusovt983-art.github.io/3d_cosmos/cosmos/og/nuclear-rocket.jpg">
+  <meta name="twitter:image:alt" content="Математическая физика ядерных ракетных двигателей: кинетика нейтронов, баланс водорода и сопло РД-0410">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<style>
+:root{
+  --bg:#f6f5f8; --surface:#ffffff; --ink:#26242b; --muted:#6b6874; --line:#dedce4;
+  --accent:#64419b; --ok:#176b65; --warn:#b7791f; --info:#245a91; --bad:#b3343a;
+  --display:'Fraunces',Georgia,serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#17151b; --surface:#201e26; --ink:#ece9f1; --muted:#9a97a6; --line:#34313d;
+  --accent:#b497e6; --ok:#4fc0b6; --warn:#e0a94a; --info:#7fb3ea; --bad:#ef7f84; color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body);overflow-x:clip}
+.wrap{display:flex;flex-direction:column;gap:24px;max-width:1120px;margin:0 auto;padding:14px 18px 56px}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5.2vw,50px);line-height:1.06;margin:6px 0 14px;max-width:22ch}
+h2{font-size:clamp(25px,3.2vw,34px);line-height:1.12;margin:0 0 12px}
+h3{font-size:19px;line-height:1.25;margin:20px 0 8px}
+p{margin:0 0 12px}
+a{color:var(--info)}
+a:hover{text-decoration-thickness:2px}
+.home{display:inline-block;align-self:flex-start;font:500 13px/1.3 var(--body);color:var(--ink);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.eyebrow{margin:8px 0 0;font:500 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:clamp(16px,1.7vw,19px);line-height:1.5;color:var(--muted);max-width:76ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0 0}
+.stats div{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 14px}
+.stats dt{font-size:12px;line-height:1.3;color:var(--muted)}
+.stats dd{margin:3px 0 0;font:600 23px/1.2 var(--mono);letter-spacing:-.04em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:6px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0;font-size:13.5px}
+.toc a{text-decoration:none;color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.note{border-left:3px solid var(--warn);padding:2px 0 2px 14px;color:var(--muted);font-size:14.5px}
+.figure{margin:16px 0 0}
+.figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+.figure figcaption{margin-top:7px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.tex{overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:10px 0}
+.katex{font-size:1.02em}.katex-display{margin:8px 0;max-width:100%;overflow-x:auto;overflow-y:hidden;padding-bottom:.3em}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+caption{padding:14px 16px 0;text-align:left;font:600 14px/1.3 var(--body)}
+th,td{padding:9px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}
+thead th{font:600 11px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-family:var(--mono);white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+.tag{display:inline-block;font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.03em;border-radius:999px;padding:1px 8px;border:1px solid currentColor;white-space:nowrap}
+.tag.calc{color:var(--ok)}.tag.style{color:var(--warn)}.tag.data{color:var(--info)}
+ul.plain{margin:8px 0 0;padding-left:18px}
+ul.plain li{margin:6px 0}
+details.quiz{border-left:3px solid var(--warn);padding:4px 0 4px 14px}
+details.quiz summary{cursor:pointer;color:var(--accent);font-weight:500}
+details.quiz p{margin-top:10px}
+.src{font-size:13px;line-height:1.5;color:var(--muted)}
+.src code{font:12.5px var(--mono);overflow-wrap:anywhere}
+.footer{border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+code{font:13px var(--mono);overflow-wrap:anywhere}
+@media(max-width:700px){.wrap{padding:12px 14px 42px}h1{font-size:32px}th,td{padding:8px 9px}}
+</style>
+<link rel="icon" href="cosmos/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/#organization",
+      "name": "Harness 3D",
+      "url": "https://yunusovt983-art.github.io/3d_harness/",
+      "description": "Публичная витрина космического направления Harness 3D.",
+      "sameAs": [
+        "https://github.com/yunusovt983-art/3d_cosmos",
+        "https://github.com/yunusovt983-art/Harness_3D"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/#website",
+      "url": "https://yunusovt983-art.github.io/3d_cosmos/",
+      "name": "Космос — 3D-атлас Harness 3D",
+      "description": "3D-атлас космоса Harness 3D: Солнечная система, планеты и Луна, Млечный Путь с чёрной дырой Sgr A* и магнитосфера Земли. Не картинка — расчёт.",
+      "inLanguage": "ru-RU",
+      "publisher": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/nuclear-rocket.html#webpage",
+      "url": "https://yunusovt983-art.github.io/3d_cosmos/nuclear-rocket.html",
+      "name": "Ядерные ракетные двигатели — математическая физика | Harness 3D",
+      "description": "Математическая физика ядерного ракетного двигателя: кинетика нейтронов, тепловой баланс водорода, сопло и тяга. Разбор РД-0410: 196 МВт, 910 с, 35,28 кН.",
+      "inLanguage": "ru-RU",
+      "isPartOf": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#website"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Ядерный ракетный двигатель"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://yunusovt983-art.github.io/3d_cosmos/cosmos/og/nuclear-rocket.jpg",
+        "width": 1200,
+        "height": 630,
+        "caption": "Математическая физика ядерных ракетных двигателей: кинетика нейтронов, баланс водорода и сопло РД-0410"
+      },
+      "breadcrumb": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/nuclear-rocket.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/nuclear-rocket.html#learning"
+      },
+      "dateModified": "2026-12-19",
+      "publisher": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/nuclear-rocket.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Космос",
+          "item": "https://yunusovt983-art.github.io/3d_cosmos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ядерные ракетные двигатели",
+          "item": "https://yunusovt983-art.github.io/3d_cosmos/nuclear-rocket.html"
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/nuclear-rocket.html#learning",
+      "name": "Ядерные ракетные двигатели",
+      "url": "https://yunusovt983-art.github.io/3d_cosmos/nuclear-rocket.html",
+      "description": "Математическая физика ядерного ракетного двигателя: кинетика нейтронов, тепловой баланс водорода, сопло и тяга. Разбор РД-0410: 196 МВт, 910 с, 35,28 кН.",
+      "isAccessibleForFree": true,
+      "inLanguage": "ru-RU",
+      "isPartOf": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#website"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Ядерный ракетный двигатель"
+      },
+      "dateModified": "2026-12-19",
+      "publisher": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#organization"
+      },
+      "learningResourceType": "Учебный разбор по математической физике",
+      "educationalLevel": "старшая школа и вуз",
+      "teaches": "Ядерный ракетный двигатель"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<main class="wrap">
+  <a class="home" href="index.html">← Космос</a>
+
+  <header>
+    <p class="eyebrow">Математическая физика · Harness 3D</p>
+    <h1>Ядерные ракетные двигатели: математическая физика</h1>
+    <p class="lead">Ядерный тепловой двигатель не сжигает топливо. Реактор делит ядра, водород забирает тепло и разгоняется в сопле. Ниже — замкнутая 0-D модель РД-0410 (11Б91): от реактивности и шести групп запаздывающих нейтронов до 35,28 кН в вакууме и 910 секунд удельного импульса. Где здесь расчёт, а где калибровка, сказано прямо.</p>
+    <dl class="stats">
+      <div><dt>тепловая мощность</dt><dd>196 МВт</dd></div>
+      <div><dt>расчётная T₀, H₂</dt><dd>3100 K</dd></div>
+      <div><dt>тяга в вакууме</dt><dd>35,28 кН</dd></div>
+      <div><dt>удельный импульс</dt><dd>910 с</dd></div>
+      <div><dt>расход H₂</dt><dd>3,953 кг/с</dd></div>
+    </dl>
+  </header>
+
+  <nav class="toc" aria-label="Содержание страницы">
+    <a href="#nominal">1 · Номинальная точка</a>
+    <a href="#kinetics">2 · Кинетика нейтронов</a>
+    <a href="#hydrogen">3 · Водород и сопло</a>
+    <a href="#limits">4 · Границы</a>
+    <a href="#check">Проверь себя</a>
+    <a href="#sources">Источники</a>
+  </nav>
+
+  <section id="nominal" aria-labelledby="nominal-title">
+    <h2 id="nominal-title">1 · Номинальная точка: от мощности к тяге</h2>
+    <p>Начнём с определений. Тяга — это импульс, который газ уносит через срез в секунду, плюс сила давления на срезе:</p>
+    <div class="tex" data-display="1" data-tex="F=\dot m\,v_e+(p_e-p_a)\,A_e,\qquad I_{sp}=\frac{F}{\dot m\,g_0},\qquad c=\frac{F}{\dot m}=I_{sp}\,g_0"></div>
+    <p>Здесь <span class="tex" data-tex="\dot m"></span> — массовый расход, <span class="tex" data-tex="v_e"></span> — скорость на срезе, <span class="tex" data-tex="p_e"></span> и <span class="tex" data-tex="A_e"></span> — давление и площадь среза, <span class="tex" data-tex="g_0=9{,}80665\ \text{м/с}^2"></span>. В вакууме <span class="tex" data-tex="p_a=0"></span>. Величина <span class="tex" data-tex="c"></span> — эффективная скорость истечения; из неё и определяют удельный импульс.</p>
+
+    <div class="tex" data-display="1" data-tex="\dot m=\frac{F}{I_{sp}\,g_0}=\frac{35\,280}{910\cdot 9{,}80665}=3{,}95336\ \text{кг/с}"></div>
+    <p>Так из опубликованных тяги и удельного импульса получается расход. Это первая проверка согласованности: округлённая сводка говорит «около 4 кг/с».</p>
+
+    <h3>Тепловой баланс</h3>
+    <p>Мощность делится между нагревом основного потока водорода и потерями мимо него:</p>
+    <div class="tex" data-display="1" data-tex="P=\dot m\,[h(T_0)-h(T_{\mathrm{in}})]+G_{\mathrm{loss}}\,(T_0-T_{\mathrm{in}})"></div>
+    <p>Водороду нельзя приписать одну теплоёмкость: <span class="tex" data-tex="c_p"></span> растёт от 14,312 кДж/(кг·К) при 300 K до 18,494 кДж/(кг·К) при 3100 K. Поэтому <span class="tex" data-tex="h(T)"></span> считается полиномами NASA-7 (TPIS78 / GRI-Mech 3.0), а не через постоянную <span class="tex" data-tex="c_p"></span>:</p>
+    <div class="tex" data-display="1" data-tex="\frac{c_p(T)}{R}=a_1+a_2T+a_3T^2+a_4T^3+a_5T^4"></div>
+    <div class="tex" data-display="1" data-tex="\frac{h(T)}{R}=a_1T+\frac{a_2T^2}{2}+\frac{a_3T^3}{3}+\frac{a_4T^4}{4}+\frac{a_5T^5}{5}+a_6"></div>
+    <p>Два набора коэффициентов — для 200–1000 K и 1000–6000 K. Константы <span class="tex" data-tex="a_6"></span> и <span class="tex" data-tex="a_7"></span> — интеграционные: они сшивают <span class="tex" data-tex="h(T)"></span> и <span class="tex" data-tex="s(T)"></span> на 1000 K, чтобы не было искусственного скачка. Газовая постоянная <span class="tex" data-tex="R_{\mathrm{H_2}}=8314{,}46/2{,}01588=4124{,}48\ \text{Дж}/(\text{кг}\cdot\text{К})"></span>.</p>
+
+    <div class="tex" data-display="1" data-tex="\Delta h=h(3100)-h(300)=45{,}832\ \text{МДж/кг},\qquad \dot m\,\Delta h=181{,}19\ \text{МВт}"></div>
+    <div class="tex" data-display="1" data-tex="\eta_{\text{потока}}=\frac{\dot m\,\Delta h}{P}=0{,}92444,\qquad G_{\text{loss}}=\frac{(1-\eta)P}{T_0-T_{\text{in}}}=5{,}289\ \text{кВт/К}"></div>
+    <p>В основной поток уходит 92,44 % мощности, остальные 14,81 МВт — потери. Это не измеренная величина: <span class="tex" data-tex="\eta"></span> и <span class="tex" data-tex="G_{\text{loss}}"></span> откалиброваны по опубликованной тяге.</p>
+
+    <h3>Сопло: энтальпия становится скоростью</h3>
+    <p>Течение изоэнтропическое. Два равенства — энергия и энтропия — плюс условие запирания в горловине:</p>
+    <div class="tex" data-display="1" data-tex="h(T_0)-h(T_e)=\tfrac12 v_e^2,\qquad s(T_0)-s(T_e)=R\ln\frac{p_0}{p_e}"></div>
+    <div class="tex" data-display="1" data-tex="\dot m=\frac{p\,v\,A}{R\,T},\qquad v_t=\sqrt{\gamma(T_t)\,R\,T_t}\quad(M=1)"></div>
+    <p>Из-за переменной <span class="tex" data-tex="c_p"></span> систему решают численно. При <span class="tex" data-tex="T_0=3100\ \text{K}"></span>, <span class="tex" data-tex="p_0=5\ \text{МПа}"></span>, <span class="tex" data-tex="\varepsilon=A_e/A_t=8{,}604"></span> и <span class="tex" data-tex="\dot m=3{,}95336\ \text{кг/с}"></span>:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Сечение</th><th class="r">T, K</th><th class="r">p, МПа</th><th class="r">v, м/с</th><th class="r">M</th></tr></thead>
+      <tbody>
+        <tr><td>Горловина (t)</td><td class="r">2704,46</td><td class="r">2,731</td><td class="r">3802,43</td><td class="r">1,00</td></tr>
+        <tr><td>Срез (e)</td><td class="r">1003,03</td><td class="r">0,05309</td><td class="r">8432,24</td><td class="r">3,529</td></tr>
+      </tbody>
+    </table></div>
+    <p>Площадь горловины <span class="tex" data-tex="A_t=4246{,}3\ \text{мм}^2"></span> (<span class="tex" data-tex="r_t=36{,}76\ \text{мм}"></span>), среза — <span class="tex" data-tex="A_e=36\,536{,}7\ \text{мм}^2"></span> (<span class="tex" data-tex="r_e=107{,}84\ \text{мм}"></span>). Теперь тяга:</p>
+    <div class="tex" data-display="1" data-tex="F=\underbrace{\dot m v_e}_{33\,335{,}7\ \text{Н}}+\underbrace{p_e A_e}_{1\,939{,}6\ \text{Н}}=35\,275{,}25\ \text{Н}"></div>
+    <div class="tex" data-display="1" data-tex="I_{sp}=\frac{F}{\dot m\,g_0}=909{,}88\ \text{с}"></div>
+    <p>Сходится с опубликованными 35,28 кН и 910 с. Давление на срезе добавляет 1,94 кН, то есть 5,5 % тяги. Поэтому <span class="tex" data-tex="c=F/\dot m=8922{,}85\ \text{м/с}"></span> не равна местной скорости газа 8432,24 м/с — в ней уже сидит вклад давления. Кинетическая энергия струи <span class="tex" data-tex="\tfrac12\dot m v_e^2=140{,}5\ \text{МВт}"></span>, или 71,7 % тепловой мощности.</p>
+
+    <div class="tex" data-display="1" data-tex="s(T_0)-s(T_e)=R\ln\frac{p_0}{p_e}=18\,746{,}9\ \text{Дж}/(\text{кг}\cdot\text{К})"></div>
+    <p class="note">Сеть равенств замыкается: <span class="tex" data-tex="F"></span>, <span class="tex" data-tex="I_{sp}"></span> → <span class="tex" data-tex="\dot m"></span> → <span class="tex" data-tex="h(T)"></span> → <span class="tex" data-tex="T_e,p_e"></span> → <span class="tex" data-tex="v_e"></span> → <span class="tex" data-tex="F"></span>. Что именно здесь задано, а что получено, — в разделе 4.</p>
+
+    <figure class="figure">
+      <img src="cosmos/nuclear-physics.webp" width="1440" height="900" alt="Экран физики стенда РД-0410: кинетика нейтронов, тепловой баланс, остаточное тепло, сопло и пуск" loading="lazy">
+      <figcaption>Экран «Физика процесса» цифрового стенда Harness_3D. Пояснения к формулам — там же; сами формулы — выше. Стенд: <a href="https://yunusovt983-art.github.io/3d_harness/video-to-3d/">yunusovt983-art.github.io/3d_harness/video-to-3d</a>.</figcaption>
+    </figure>
+  </section>
+
+  <section id="kinetics" aria-labelledby="kinetics-title">
+    <h2 id="kinetics-title">2 · Кинетика нейтронов: шесть групп запаздывания</h2>
+    <p>Мощность реактора не следует за положением барабанов мгновенно. Около 0,7 % нейтронов деления рождается с задержкой — их испускают продукты распада. Точечная модель с шестью группами предшественников:</p>
+    <div class="tex" data-display="1" data-tex="\frac{dn}{dt}=\frac{\rho-\beta}{\Lambda}\,n+\sum_{i=1}^{6}\lambda_i C_i+S,\qquad \frac{dC_i}{dt}=\frac{\beta_i}{\Lambda}\,n-\lambda_i C_i"></div>
+    <p><span class="tex" data-tex="n"></span> — мощность в долях номинала, <span class="tex" data-tex="C_i"></span> — мощность-эквивалент концентрации предшественников, <span class="tex" data-tex="\Lambda"></span> — время жизни мгновенных нейтронов (оценка <span class="tex" data-tex="10^{-4}\ \text{с}"></span>), <span class="tex" data-tex="\rho"></span> — реактивность, <span class="tex" data-tex="\beta_i"></span> и <span class="tex" data-tex="\lambda_i"></span> — доли и постоянные распада групп (²³⁵U, тепловой спектр):</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>i</th><th class="r">βᵢ</th><th class="r">λᵢ, с⁻¹</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="r">0,000231</td><td class="r">0,0124</td></tr>
+        <tr><td>2</td><td class="r">0,001533</td><td class="r">0,0305</td></tr>
+        <tr><td>3</td><td class="r">0,001327</td><td class="r">0,1110</td></tr>
+        <tr><td>4</td><td class="r">0,002765</td><td class="r">0,3010</td></tr>
+        <tr><td>5</td><td class="r">0,000805</td><td class="r">1,1300</td></tr>
+        <tr><td>6</td><td class="r">0,000294</td><td class="r">3,0000</td></tr>
+        <tr><td><b>Σ</b></td><td class="r"><b>0,006955</b></td><td class="r">1β = 695,5 pcm</td></tr>
+      </tbody>
+    </table></div>
+    <p>Реактивность — это <span class="tex" data-tex="\rho=(k_{\mathrm{eff}}-1)/k_{\mathrm{eff}}"></span>; порог мгновенной критичности — <span class="tex" data-tex="\rho=\beta=0{,}006955"></span>. Выше него мощность растёт на времени жизни мгновенных нейтронов, а не на секундах запаздывания. Управление держат ниже порога. Связь реактивности с установившимся периодом τ даёт уравнение обратных часов:</p>
+    <div class="tex" data-display="1" data-tex="\rho=\frac{\Lambda}{\tau}+\sum_{i=1}^{6}\frac{\beta_i}{1+\lambda_i\tau}"></div>
+    <p>Обратная связь замыкает систему: <span class="tex" data-tex="\rho=\rho_{\text{барабанов}}-\alpha_T\,(T-T_{\text{in}})"></span>. В учебной модели она линейна и калибруется так, чтобы при номинальной температуре реактивность была нулевой. Поэтому в уравнениях кинетики и тепла мощность и температура меняются вместе.</p>
+
+    <h3>Остаточное тепло</h3>
+    <p>После сброса цепная реакция гаснет за секунды, а осколки деления продолжают греться. Доля остаточного тепла по Уэю–Вигнеру:</p>
+    <div class="tex" data-display="1" data-tex="\frac{P_{\text{res}}}{P_0}=0{,}0622\left(t^{-0{,}2}-(t+T)^{-0{,}2}\right)"></div>
+    <p><span class="tex" data-tex="t"></span> — секунды после останова, <span class="tex" data-tex="T"></span> — длительность работы до него. В обновлённом ядре стенда это ядро заменено девятью группами осколков (Σκ = 0,07825), подогнанными на окне 1–5000 с; формула Уэя–Вигнера остаётся эталоном проверки. Именно остаточное тепло требует продувки после останова.</p>
+  </section>
+
+  <section id="hydrogen" aria-labelledby="hydrogen-title">
+    <h2 id="hydrogen-title">3 · Почему водород, почему 910 секунд</h2>
+    <p>Удельный импульс растёт как <span class="tex" data-tex="v_e"></span>, а скорость — как корень из температуры и обратная величина молярной массы. У водорода <span class="tex" data-tex="M=2{,}016\ \text{г/моль}"></span> — самая лёгкая молекула, доступная химии. Ядерный реактор не ограничен температурой горения: в модели газ выходит из активной зоны при 3100 K.</p>
+    <p>Но это не подарок: часть тепла уносит диссоциация <span class="tex" data-tex="\mathrm{H_2}\to2\mathrm{H}"></span> и потери. Наша <span class="tex" data-tex="c_p(T)"></span> — полиномиальная модель H₂ без диссоциации; при 3100 K и 5 МПа вклад диссоциации мал, но граница честная. Теплоёмкость растёт с температурой, поэтому сопло считают с <span class="tex" data-tex="c_p(T)"></span>: константный <span class="tex" data-tex="\gamma"></span> дал бы срез и скорость с ошибкой в несколько процентов.</p>
+    <div class="two">
+      <div class="card"><h3>Что задано из публикаций</h3>
+        <ul class="plain">
+          <li>тепловая мощность 196 МВт;</li>
+          <li>тяга в вакууме 35,28 кН;</li>
+          <li>удельный импульс 910 с;</li>
+          <li>температура рабочего тела около 3000 K.</li>
+        </ul>
+      </div>
+      <div class="card"><h3>Что задано моделью</h3>
+        <ul class="plain">
+          <li>давление в камере <span class="tex" data-tex="p_0=5\ \text{МПа}"></span> — допущение;</li>
+          <li>степень расширения <span class="tex" data-tex="\varepsilon=8{,}604"></span> — по геометрии модели;</li>
+          <li><span class="tex" data-tex="T_0=3100\ \text{K}"></span> — граница согласования;</li>
+          <li><span class="tex" data-tex="\Lambda=10^{-4}\ \text{с}"></span>, <span class="tex" data-tex="\beta"></span>, <span class="tex" data-tex="\alpha_T"></span>, <span class="tex" data-tex="G_{\text{loss}}"></span> — оценки и калибровки.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Совпадение с 35,28 кН и 910 с — не независимое предсказание: <span class="tex" data-tex="\eta"></span>, <span class="tex" data-tex="G_{\text{loss}}"></span> и <span class="tex" data-tex="T_0"></span> настроены по этим же опорным числам. Модель проверяет, что уравнения и числа согласованы между собой, а не что двигатель именно таков.</p>
+  </section>
+
+  <section id="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">4 · Границы применимости</h2>
+    <ul class="plain">
+      <li><b>Это 0-D модель.</b> Мощность, температура и реактивность — скаляры; пространственной нейтроники (диффузии, транспорта), CFD, теплопроводности твэлов и турбулентного пограничного слоя нет.</li>
+      <li><b>Нет диссоциации H₂, материалов, радиационной безопасности и валидации по испытаниям РД-0410.</b> Химия, прочность, ресурс и защита — отдельные задачи.</li>
+      <li><b>Коэффициенты — не паспорт.</b> <span class="tex" data-tex="\Lambda"></span>, <span class="tex" data-tex="\beta"></span>, <span class="tex" data-tex="\alpha_T"></span>, <span class="tex" data-tex="G_{\text{loss}}"></span>, <span class="tex" data-tex="p_0"></span>, <span class="tex" data-tex="\varepsilon"></span> — оценки, допущения или калибровки. <span class="tex" data-tex="T_0=3100\ \text{K}"></span> — модельная граница; в открытой сводке около 3000 K.</li>
+      <li><b>Не проект реактора и не руководство управлением.</b> Учебная математическая физика, а не инженерный расчёт конкретного изделия.</li>
+    </ul>
+    <p>Что должно было бы появиться в полной модели: многогрупповая диффузия нейтронов и утечка, радиальный тепловой стержень, квази-1-D уравнения Эйлера с переменной площадью, равновесие диссоциации водорода, насос и инерция расхода. Это программа следующего уровня, а не обещание текущей страницы.</p>
+  </section>
+
+  <section id="check" aria-labelledby="check-title">
+    <h2 id="check-title">Проверь себя</h2>
+    <details class="quiz">
+      <summary>Почему I<sub>sp</sub>·g₀ не равна скорости газа на срезе?</summary>
+      <p><b>Ответ.</b> <span class="tex" data-tex="I_{sp}=\frac{F}{\dot m g_0}"></span> — это тяга, делённая на расход. В тягу входит и сила давления <span class="tex" data-tex="p_eA_e"></span>. Поэтому <span class="tex" data-tex="I_{sp}g_0=F/\dot m=8922{,}85"></span> м/с, а местная скорость водорода <span class="tex" data-tex="v_e=8432{,}24\ \text{м/с}"></span> меньше на 5,5 %.</p>
+    </details>
+    <details class="quiz">
+      <summary>Что случится, если реактивность превысит β = 0,006955?</summary>
+      <p><b>Ответ.</b> Реактор станет мгновенно-критическим: мощность начнёт расти на времени жизни мгновенных нейтронов <span class="tex" data-tex="\Lambda\sim10^{-4}\ \text{с}"></span>, а не на секундах запаздывающих нейтронов. Запаздывающие нейтроны больше не тормозят цепную реакцию.</p>
+    </details>
+    <details class="quiz">
+      <summary>Зачем в модели переменная теплоёмкость водорода?</summary>
+      <p><b>Ответ.</b> <span class="tex" data-tex="c_p"></span> растёт с температурой почти на 30 % от 300 K до 3100 K. Через <span class="tex" data-tex="h(T)"></span> это меняет перепад энтальпий, скорость среза, площадь горловины и тягу. Постоянная <span class="tex" data-tex="\gamma"></span> дала бы заметное смещение.</p>
+    </details>
+  </section>
+
+  <footer class="footer" id="sources">
+    <h2>Источники и продолжение</h2>
+    <p class="src">Опорные данные: <a href="https://ru.wikipedia.org/wiki/РД-0410">РД-0410 — Википедия</a>; открытые сводки по 11Б91. Термодинамика H₂: McBride et al., NASA/TP-2002-211556 (NASA-7, TPIS78 / GRI-Mech 3.0). Шесть групп запаздывающих нейтронов: ²³⁵U, тепловой спектр (Кипин) — значения приведены в <code>physics.js</code> стенда Harness_3D. Остаточное тепло: Way–Wigner, 1948.</p>
+    <p class="src">Расчётные заметки Harness_3D: <code>examples/video-to-3d/PHYSICS.md</code>, <code>NEXT-PHYSICS.md</code>, <code>engine3d/viewer/physics.js</code>. Живой стенд: <a href="https://yunusovt983-art.github.io/3d_harness/video-to-3d/">11Б91 / РД-0410</a>. Карта уравнений: <a href="https://yunusovt983-art.github.io/3d_harness/math.html">Уравнения математической физики Harness 3D</a>.</p>
+    <p class="src">Автор — Harness 3D. Срез 19.12.2026. Материал — учебный разбор 0-D модели, а не проект реактора.</p>
+  </footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+(function () {
+  if (!window.katex) return;
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    try {
+      window.katex.render(el.dataset.tex, el, {
+        displayMode: el.dataset.display === '1',
+        throwOnError: false,
+        strict: false
+      });
+    } catch (err) {
+      el.textContent = el.dataset.tex;
+    }
+  });
+})();
+</script>
+</body>
+</html>

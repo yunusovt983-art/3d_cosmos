@@ -727,7 +727,7 @@ const iso = t => dateOf(t).toISOString().slice(0, 10);
 function setInfo() {
   const i = view.selected, el = $('info');
   if (i === 8) {
-    el.innerHTML = `<h3>Солнце</h3>
+    el.innerHTML = `<h2>Солнце</h2>
       <p>Радиус 695 700 км. На экране увеличено, иначе в честном масштабе это точка в 0,005 а.е.</p>
       <div class="eq">I(μ) = I₀ · (1 − 0,6 · (1 − μ))</div>
       <p>Потемнение к краю: μ — косинус угла между нормалью и лучом зрения. Коэффициент 0,6 соответствует видимому свету.</p>
@@ -739,7 +739,7 @@ function setInfo() {
   const r1 = norm(live.pos[i]);
   const r2 = norm(sub(live.pos[i], scale(c.P, -2 * c.a * c.e)));
   const realR = RADIUS_KM[i] / AU, k = planetR(i) / (S * realR);
-  el.innerHTML = `<h3>${PLANET[i]}</h3>
+  el.innerHTML = `<h2>${PLANET[i]}</h2>
     <table>
       <tr><td>Большая полуось a</td><td class="r">${fmt(c.a, 4)} а.е.</td></tr>
       <tr><td>Эксцентриситет e</td><td class="r">${fmt(c.e, 5)}</td></tr>

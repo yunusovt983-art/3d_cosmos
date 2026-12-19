@@ -1,0 +1,5 @@
+# 3D-атлас космоса Harness 3D
+User-agent: *
+Allow: /
+
+Sitemap: https://yunusovt983-art.github.io/3d_cosmos/sitemap.xml

@@ -630,7 +630,7 @@ const INFO = {
 
 function setInfo(key) {
   const [h, p] = INFO[key];
-  $('info').innerHTML = `<h3>${h}</h3><p style="margin-top:8px">${p}</p>`;
+  $('info').innerHTML = `<h2>${h}</h2><p style="margin-top:8px">${p}</p>`;
 }
 
 const ease = x => x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;

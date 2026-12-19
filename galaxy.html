@@ -3,7 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Галактика и чёрная дыра — Harness 3D</title>
+<title>Млечный Путь и чёрная дыра Sgr A* — 3D-атлас | Harness 3D</title>
+  <meta name="description" content="Интерактивный Млечный Путь в 3D: спиральные рукава, путь Солнца и чёрная дыра Стрелец A* с линзированием, аккреционным диском и уравнениями ОТО.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://yunusovt983-art.github.io/3d_cosmos/galaxy.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Harness 3D">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Млечный Путь и чёрная дыра Sgr A* — 3D-атлас | Harness 3D">
+  <meta property="og:description" content="Интерактивный Млечный Путь в 3D: спиральные рукава, путь Солнца и чёрная дыра Стрелец A* с линзированием, аккреционным диском и уравнениями ОТО.">
+  <meta property="og:url" content="https://yunusovt983-art.github.io/3d_cosmos/galaxy.html">
+  <meta property="og:image" content="https://yunusovt983-art.github.io/3d_cosmos/cosmos/og/galaxy.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="3D-сцена Млечного Пути и чёрной дыры Стрелец A*">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Млечный Путь и чёрная дыра Sgr A* — 3D-атлас | Harness 3D">
+  <meta name="twitter:description" content="Интерактивный Млечный Путь в 3D: спиральные рукава, путь Солнца и чёрная дыра Стрелец A* с линзированием, аккреционным диском и уравнениями ОТО.">
+  <meta name="twitter:image" content="https://yunusovt983-art.github.io/3d_cosmos/cosmos/og/galaxy.jpg">
+  <meta name="twitter:image:alt" content="3D-сцена Млечного Пути и чёрной дыры Стрелец A*">
 <meta name="claude:search" content="Интерактивный Млечный Путь в 3D с перемычкой и спиральными рукавами, путь Солнца за ±250 млн лет и кривая вращения. Камера плавно приближается к центру до чёрной дыры Стрелец A*, которую рисует шейдер трассировки лучей в метрике Шварцшильда: тень, кольцо фотонов, аккреционный диск с доплеровским усилением, линзирование звёзд. Показаны орбита звезды S2 с прецессией, уравнения ОТО и каталог формул чёрных дыр, голографии, струн и бран с фильтром по статусу. Похоже на космический симулятор или планетарий.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
@@ -22,7 +41,11 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);overflow-x:clip}
 .wrap{display:flex;flex-direction:column;gap:14px;padding:2px 0 8px}
-h2,h3{font-family:var(--display);font-weight:600;margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0}
+h1{font-size:28px}
+.sub{color:var(--muted);max-width:72ch}
+.home{display:inline-block;align-self:flex-start;font:500 13px/1.3 var(--body);color:var(--ink);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+h2{font-size:19px}
 h3{font-size:19px}
 p{margin:0}
 code{font:13px var(--mono);overflow-wrap:anywhere}
@@ -54,7 +77,7 @@ code{font:13px var(--mono);overflow-wrap:anywhere}
 .seg .btn+.btn{border-left:1px solid var(--line)}
 input[type=range]{flex:1;min-width:160px;accent-color:var(--accent)}
 label.r{display:flex;gap:8px;align-items:center;flex:1;min-width:240px;font-size:13px}
-label.r output{font:500 13px var(--mono);min-width:74px;text-align:right;font-variant-numeric:tabular-nums}
+label.r output,label.r .out{font:500 13px var(--mono);min-width:74px;text-align:right;font-variant-numeric:tabular-nums}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 td{padding:4px 2px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
 td.r{text-align:right;font-family:var(--mono);font-size:13px}
@@ -68,7 +91,7 @@ ol.plan .chk{display:block;color:var(--muted);font-size:14px}
 .quiz{border-left:3px solid var(--warn);padding:4px 0 4px 14px}
 details summary{cursor:pointer;color:var(--accent);font-weight:500}
 .eqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px}
-.eq h4{margin:0 0 4px;font:600 14px var(--body)}
+.eq h3{margin:0 0 4px;font:600 14px var(--body)}
 .eq p{font-size:14px;color:var(--muted)}
 .tex{overflow-x:auto;overflow-y:hidden;padding:2px 0}
 .katex{font-size:.98em}
@@ -90,12 +113,117 @@ canvas.plot{width:100%;height:240px;display:block}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <style id="cosmos-layout-safety">html,body{overflow-x:hidden}.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding-bottom:.35em}</style>
   <link rel="icon" href="cosmos/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/#organization",
+      "name": "Harness 3D",
+      "url": "https://yunusovt983-art.github.io/3d_harness/",
+      "description": "Публичная витрина космического направления Harness 3D.",
+      "sameAs": [
+        "https://github.com/yunusovt983-art/3d_cosmos",
+        "https://github.com/yunusovt983-art/Harness_3D"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/#website",
+      "url": "https://yunusovt983-art.github.io/3d_cosmos/",
+      "name": "Космос — 3D-атлас Harness 3D",
+      "description": "3D-атлас космоса Harness 3D: Солнечная система, планеты и Луна, Млечный Путь с чёрной дырой Sgr A* и магнитосфера Земли. Не картинка — расчёт.",
+      "inLanguage": "ru-RU",
+      "publisher": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/galaxy.html#webpage",
+      "url": "https://yunusovt983-art.github.io/3d_cosmos/galaxy.html",
+      "name": "Млечный Путь и чёрная дыра Sgr A* — 3D-атлас | Harness 3D",
+      "description": "Интерактивный Млечный Путь в 3D: спиральные рукава, путь Солнца и чёрная дыра Стрелец A* с линзированием, аккреционным диском и уравнениями ОТО.",
+      "inLanguage": "ru-RU",
+      "isPartOf": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#website"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Млечный Путь"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://yunusovt983-art.github.io/3d_cosmos/cosmos/og/galaxy.jpg",
+        "width": 1200,
+        "height": 630,
+        "caption": "3D-сцена Млечного Пути и чёрной дыры Стрелец A*"
+      },
+      "breadcrumb": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/galaxy.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/galaxy.html#app"
+      },
+      "dateModified": "2026-12-19",
+      "publisher": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/galaxy.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Космос",
+          "item": "https://yunusovt983-art.github.io/3d_cosmos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Галактика и чёрная дыра",
+          "item": "https://yunusovt983-art.github.io/3d_cosmos/galaxy.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/galaxy.html#app",
+      "name": "Млечный Путь и чёрная дыра Стрелец A*",
+      "url": "https://yunusovt983-art.github.io/3d_cosmos/galaxy.html",
+      "description": "Интерактивный Млечный Путь в 3D: спиральные рукава, путь Солнца и чёрная дыра Стрелец A* с линзированием, аккреционным диском и уравнениями ОТО.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Любой браузер с WebGL",
+      "browserRequirements": "Требуется JavaScript и WebGL",
+      "isAccessibleForFree": true,
+      "inLanguage": "ru-RU",
+      "isPartOf": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#website"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Млечный Путь"
+      },
+      "dateModified": "2026-12-19",
+      "publisher": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#organization"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 <div class="wrap">
+  <a class="home" href="index.html">← Космос</a>
+  <h1>Млечный Путь и чёрная дыра Стрелец A*</h1>
+  <p class="sub">Перемычка, спиральные рукава, путь Солнца за ±250 млн лет и кривая вращения. Камера спускается к центру — чёрной дыре Стрелец A*: тень, кольцо фотонов, линзирование и аккреционный диск.</p>
   <div class="viewer">
     <div>
-      <div id="stage" aria-label="3D-сцена: галактика и чёрная дыра Стрелец A*. Тяните мышью, чтобы повернуть, колесо меняет масштаб.">
+      <div id="stage" role="img" aria-label="3D-сцена: галактика и чёрная дыра Стрелец A*. Тяните мышью, чтобы повернуть, колесо меняет масштаб.">
         <canvas id="overlay"></canvas>
         <div id="labels"></div>
         <div id="hud">генерация звёзд…</div>
@@ -105,7 +233,7 @@ canvas.plot{width:100%;height:240px;display:block}
       </div>
     </div>
     <div class="card" id="info" aria-live="polite">
-      <h3 id="infoTitle">Млечный Путь</h3>
+      <h2 id="infoTitle">Млечный Путь</h2>
       <p id="infoText" class="muted">Нажмите «К Sgr A*»: камера пройдёт 10 порядков масштаба от 40 кпк до 15 радиусов Шварцшильда.</p>
       <table id="infoTable" style="margin-top:8px"></table>
     </div>
@@ -121,8 +249,8 @@ canvas.plot{width:100%;height:240px;display:block}
     </span>
     <button class="btn" id="play" aria-pressed="true">❚❚ Пауза</button>
   </div>
-  <div class="ctl"><label class="r">Расстояние камеры <input type="range" id="zoom" min="10.95" max="21.1" step="0.005" value="21"><output id="zoomOut"></output></label></div>
-  <div class="ctl"><label class="r">Время Галактики <input type="range" id="time" min="-250" max="250" step="0.5" value="0"><output id="timeOut">0 млн лет</output></label>
+  <div class="ctl"><label class="r">Расстояние камеры <input type="range" id="zoom" min="10.95" max="21.1" step="0.005" value="21"><span class="out" id="zoomOut"></span></label></div>
+  <div class="ctl"><label class="r">Время Галактики <input type="range" id="time" min="-250" max="250" step="0.5" value="0"><span class="out" id="timeOut">0 млн лет</span></label>
     <span class="seg" role="group" aria-label="Чем вращать звёзды">
       <button class="btn" id="rotPattern" aria-pressed="true" title="Звёзды движутся как волна плотности с Ωp">Узор Ωp</button>
       <button class="btn" id="rotStars" aria-pressed="false" title="Каждая звезда со своей Ω(R) = v_c/R">Звёзды v<sub>c</sub>(R)</button>
@@ -137,8 +265,8 @@ canvas.plot{width:100%;height:240px;display:block}
     <button class="btn" id="tDisk" aria-pressed="true">Аккреционный диск</button>
     <button class="btn" id="tGrid" aria-pressed="false">Сетка на небе</button>
     <button class="btn" id="tKerr" aria-pressed="true">Контур тени Керра</button>
-    <label class="r" style="min-width:200px;flex:0 1 300px">Спин a/M <input type="range" id="spin" min="0" max="0.998" step="0.002" value="0.9"><output id="spinOut">0,900</output></label>
-    <label class="r" style="min-width:200px;flex:0 1 300px">Прецессия S2 <input type="range" id="prec" min="1" max="40" step="1" value="20"><output id="precOut">×20</output></label>
+    <label class="r" style="min-width:200px;flex:0 1 300px">Спин a/M <input type="range" id="spin" min="0" max="0.998" step="0.002" value="0.9"><span class="out" id="spinOut">0,900</span></label>
+    <label class="r" style="min-width:200px;flex:0 1 300px">Прецессия S2 <input type="range" id="prec" min="1" max="40" step="1" value="20"><span class="out" id="precOut">×20</span></label>
   </div>
 
   <div class="grid">
@@ -159,14 +287,14 @@ canvas.plot{width:100%;height:240px;display:block}
 
   <div class="card"><div class="tag acc">Уравнения</div>
     <div class="eqs" style="margin-top:10px">
-      <div class="eq"><h4>Метрика Шварцшильда</h4><div class="tex" data-tex="ds^2=-\Big(1-\frac{r_s}{r}\Big)c^2dt^2+\frac{dr^2}{1-r_s/r}+r^2d\Omega^2,\quad r_s=\frac{2GM}{c^2}"></div><p>Для Sgr A* r<sub>s</sub> ≈ 1,27·10⁷ км ≈ 0,085 а. е., меньше орбиты Меркурия в 5 раз.</p></div>
-      <div class="eq"><h4>Метрика Керра (Бойер–Линдквист)</h4><div class="tex" data-tex="ds^2=-\Big(1-\tfrac{2Mr}{\Sigma}\Big)dt^2-\tfrac{4Mar\sin^2\theta}{\Sigma}dt\,d\phi+\tfrac{\Sigma}{\Delta}dr^2+\Sigma d\theta^2+\Big(r^2+a^2+\tfrac{2Ma^2r\sin^2\theta}{\Sigma}\Big)\sin^2\theta\,d\phi^2"></div><div class="tex" data-tex="\Sigma=r^2+a^2\cos^2\theta,\quad \Delta=r^2-2Mr+a^2,\quad r_\pm=M\pm\sqrt{M^2-a^2}"></div><p>Единицы G = c = 1, a = J/(Mc). Горизонт r₊ при a → M сжимается от 2M до M.</p></div>
-      <div class="eq"><h4>Орбита фотона (решается в шейдере)</h4><div class="tex" data-tex="\frac{d^2u}{d\varphi^2}+u=3Mu^2,\qquad u=\frac1r"></div><div class="tex" data-tex="\Big(\frac{du}{d\varphi}\Big)^2=\frac1{b^2}-u^2(1-2Mu),\quad b=\frac{r_0\sin\alpha}{\sqrt{1-2M/r_0}}"></div><p>Для каждого пикселя — своя плоскость орбиты и прицельный параметр b; интегратор Рунге–Кутты 4-го порядка с шагом Δφ = 0,02.</p></div>
-      <div class="eq"><h4>Фотонная сфера, тень, ISCO</h4><div class="tex" data-tex="r_{ph}=3M=1{,}5\,r_s,\quad b_c=3\sqrt3\,M,\quad \theta_{sh}=\frac{2\sqrt{27}\,GM}{c^2D}"></div><div class="tex" data-tex="r_{isco}=6M=3r_s;\ \ \text{Керр: } r_{isco}=M\big(3+Z_2\mp\sqrt{(3-Z_1)(3+Z_1+2Z_2)}\big)"></div><p>Знак «−» для прямых орбит. При a = 0,998 M прямая ISCO ≈ 1,24 M.</p></div>
-      <div class="eq"><h4>Смещение частоты в тонком диске</h4><div class="tex" data-tex="g=\frac{\nu_{obs}}{\nu_{em}}=\frac{\sqrt{1-3M/r}}{\sqrt{1-2M/r_0}\,(1-\Omega\lambda)},\quad \Omega=\sqrt{\frac{M}{r^3}},\ \lambda=\frac{L_z}{E}"></div><div class="tex" data-tex="I_{obs}=g^4 I_{em},\qquad F(r)\propto \frac{1}{r^3}\Big(1-\sqrt{r_{isco}/r}\Big)"></div><p>Инвариант I<sub>ν</sub>/ν³ даёт g⁴ для полной яркости: приближающаяся сторона ярче.</p></div>
-      <div class="eq"><h4>Прецессия перицентра S2</h4><div class="tex" data-tex="\Delta\varphi=\frac{6\pi GM}{c^2a(1-e^2)}\approx 12'\ \text{за оборот}"></div><p>Это та же формула, что даёт 43″ за век для Меркурия. Для S2 эффект в ~10⁴ раз больше за один оборот.</p></div>
-      <div class="eq"><h4>Температура Хокинга</h4><div class="tex" data-tex="T_H=\frac{\hbar c^3}{8\pi G M k_B}\approx\frac{6{,}17\cdot10^{-8}\,\text{K}}{M/M_\odot}"></div><p id="hawkingNote">Для Sgr A* …</p></div>
-      <div class="eq"><h4>Галактика</h4><div class="tex" data-tex="\Sigma(R,\varphi)\propto e^{-R/R_d}\big[1+A\cos m(\varphi+\vartheta(R,t)-\tfrac{\pi}2)\big],\ \ \vartheta=\vartheta_0+\Omega_pt-\frac{\ln(R/8)}{\tan p}"></div><p>m = 4, угол закрутки p = 15,5°, R<sub>d</sub> = 2,6 кпк, Ω<sub>p</sub> = 25 км/с/кпк (Cox & Gómez 2002, как в <code>dynamics.rs</code>).</p></div>
+      <div class="eq"><h3>Метрика Шварцшильда</h3><div class="tex" data-tex="ds^2=-\Big(1-\frac{r_s}{r}\Big)c^2dt^2+\frac{dr^2}{1-r_s/r}+r^2d\Omega^2,\quad r_s=\frac{2GM}{c^2}"></div><p>Для Sgr A* r<sub>s</sub> ≈ 1,27·10⁷ км ≈ 0,085 а. е., меньше орбиты Меркурия в 5 раз.</p></div>
+      <div class="eq"><h3>Метрика Керра (Бойер–Линдквист)</h3><div class="tex" data-tex="ds^2=-\Big(1-\tfrac{2Mr}{\Sigma}\Big)dt^2-\tfrac{4Mar\sin^2\theta}{\Sigma}dt\,d\phi+\tfrac{\Sigma}{\Delta}dr^2+\Sigma d\theta^2+\Big(r^2+a^2+\tfrac{2Ma^2r\sin^2\theta}{\Sigma}\Big)\sin^2\theta\,d\phi^2"></div><div class="tex" data-tex="\Sigma=r^2+a^2\cos^2\theta,\quad \Delta=r^2-2Mr+a^2,\quad r_\pm=M\pm\sqrt{M^2-a^2}"></div><p>Единицы G = c = 1, a = J/(Mc). Горизонт r₊ при a → M сжимается от 2M до M.</p></div>
+      <div class="eq"><h3>Орбита фотона (решается в шейдере)</h3><div class="tex" data-tex="\frac{d^2u}{d\varphi^2}+u=3Mu^2,\qquad u=\frac1r"></div><div class="tex" data-tex="\Big(\frac{du}{d\varphi}\Big)^2=\frac1{b^2}-u^2(1-2Mu),\quad b=\frac{r_0\sin\alpha}{\sqrt{1-2M/r_0}}"></div><p>Для каждого пикселя — своя плоскость орбиты и прицельный параметр b; интегратор Рунге–Кутты 4-го порядка с шагом Δφ = 0,02.</p></div>
+      <div class="eq"><h3>Фотонная сфера, тень, ISCO</h3><div class="tex" data-tex="r_{ph}=3M=1{,}5\,r_s,\quad b_c=3\sqrt3\,M,\quad \theta_{sh}=\frac{2\sqrt{27}\,GM}{c^2D}"></div><div class="tex" data-tex="r_{isco}=6M=3r_s;\ \ \text{Керр: } r_{isco}=M\big(3+Z_2\mp\sqrt{(3-Z_1)(3+Z_1+2Z_2)}\big)"></div><p>Знак «−» для прямых орбит. При a = 0,998 M прямая ISCO ≈ 1,24 M.</p></div>
+      <div class="eq"><h3>Смещение частоты в тонком диске</h3><div class="tex" data-tex="g=\frac{\nu_{obs}}{\nu_{em}}=\frac{\sqrt{1-3M/r}}{\sqrt{1-2M/r_0}\,(1-\Omega\lambda)},\quad \Omega=\sqrt{\frac{M}{r^3}},\ \lambda=\frac{L_z}{E}"></div><div class="tex" data-tex="I_{obs}=g^4 I_{em},\qquad F(r)\propto \frac{1}{r^3}\Big(1-\sqrt{r_{isco}/r}\Big)"></div><p>Инвариант I<sub>ν</sub>/ν³ даёт g⁴ для полной яркости: приближающаяся сторона ярче.</p></div>
+      <div class="eq"><h3>Прецессия перицентра S2</h3><div class="tex" data-tex="\Delta\varphi=\frac{6\pi GM}{c^2a(1-e^2)}\approx 12'\ \text{за оборот}"></div><p>Это та же формула, что даёт 43″ за век для Меркурия. Для S2 эффект в ~10⁴ раз больше за один оборот.</p></div>
+      <div class="eq"><h3>Температура Хокинга</h3><div class="tex" data-tex="T_H=\frac{\hbar c^3}{8\pi G M k_B}\approx\frac{6{,}17\cdot10^{-8}\,\text{K}}{M/M_\odot}"></div><p id="hawkingNote">Для Sgr A* …</p></div>
+      <div class="eq"><h3>Галактика</h3><div class="tex" data-tex="\Sigma(R,\varphi)\propto e^{-R/R_d}\big[1+A\cos m(\varphi+\vartheta(R,t)-\tfrac{\pi}2)\big],\ \ \vartheta=\vartheta_0+\Omega_pt-\frac{\ln(R/8)}{\tan p}"></div><p>m = 4, угол закрутки p = 15,5°, R<sub>d</sub> = 2,6 кпк, Ω<sub>p</sub> = 25 км/с/кпк (Cox & Gómez 2002, как в <code>dynamics.rs</code>).</p></div>
     </div>
   </div>
 
