@@ -89,7 +89,7 @@
       "@type": "ItemList",
       "@id": "https://yunusovt983-art.github.io/3d_cosmos/#scenes",
       "name": "Сцены 3D-атласа космоса",
-      "numberOfItems": 13,
+      "numberOfItems": 15,
       "itemListOrder": "https://schema.org/ItemListUnordered",
       "itemListElement": [
         {
@@ -169,6 +169,18 @@
           "position": 13,
           "name": "Ядерные ракетные двигатели",
           "url": "https://yunusovt983-art.github.io/3d_cosmos/nuclear-rocket.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "Физика атмосферы",
+          "url": "https://yunusovt983-art.github.io/3d_cosmos/atmosphere-physics.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "Астрофизика",
+          "url": "https://yunusovt983-art.github.io/3d_cosmos/astrophysics.html"
         }
       ]
     }
@@ -194,7 +206,7 @@
       <a href="#planets">Планеты</a>
       <a href="#deep">Галактика</a>
       <a href="#magnetosphere">Магнитосфера</a>
-      <a href="#nuclear">Ядерная физика</a>
+      <a href="#math-physics">Матфизика</a>
     </nav>
     <a class="topbar__repo" href="https://github.com/yunusovt983-art/3d_cosmos" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
   </header>
@@ -408,28 +420,54 @@
       </div>
     </section>
 
-    <section class="section nuclear" id="nuclear" aria-labelledby="nuclear-title">
+    <section class="section math-physics" id="math-physics" aria-labelledby="math-physics-title">
       <div class="wrap">
         <div class="section-head" data-reveal>
           <div>
             <p class="chapter"><span>05</span> Математическая физика</p>
-            <h2 id="nuclear-title">Ядерный двигатель: от реактивности до тяги.</h2>
+            <h2 id="math-physics-title">От реактивности до чёрной дыры.</h2>
           </div>
-          <p class="section-lead">0-D модель РД-0410: кинетика нейтронов, тепловой баланс водорода и изоэнтропическое сопло. Как из 196 МВт получаются 35,28 кН и 910 секунд — с честными границами.</p>
+          <p class="section-lead">Три разбора: 0-D модель РД-0410, атмосфера на вращающейся Земле и астрофизика звёзд и чёрных дыр. Уравнения, числа и границы применимости — без подгонки под картинку.</p>
         </div>
 
-        <a class="math-card" href="nuclear-rocket.html" data-reveal>
-          <div class="math-card__body">
-            <span class="math-card__label">Разбор · 11Б91 / РД-0410</span>
-            <h3>Ядерные ракетные двигатели</h3>
-            <p class="math-card__desc">Шесть групп запаздывающих нейтронов, NASA-7 для водорода и условие запирания сопла. Проверяем, как из 196 МВт получаются 35,28 кН и 910 с.</p>
-            <p class="math-card__formula" aria-hidden="true">F = ṁ·v<sub>e</sub> + p<sub>e</sub>·A<sub>e</sub></p>
-            <span class="math-card__cta">Открыть разбор <span aria-hidden="true">→</span></span>
-          </div>
-          <figure class="math-card__media">
-            <img src="cosmos/nuclear-feature.webp" width="1440" height="900" alt="Цифровой стенд 11Б91 / РД-0410: разрез макета ядерного ракетного двигателя" loading="lazy">
-          </figure>
-        </a>
+        <div class="math-grid">
+          <a class="math-card" href="nuclear-rocket.html" data-reveal>
+            <div class="math-card__body">
+              <span class="math-card__label">Разбор · 11Б91 / РД-0410</span>
+              <h3>Ядерные ракетные двигатели</h3>
+              <p class="math-card__desc">Шесть групп запаздывающих нейтронов, NASA-7 для водорода и условие запирания сопла. Проверяем, как из 196 МВт получаются 35,28 кН и 910 с.</p>
+              <p class="math-card__formula" aria-hidden="true">F = ṁ·v<sub>e</sub> + p<sub>e</sub>·A<sub>e</sub></p>
+              <span class="math-card__cta">Открыть разбор <span aria-hidden="true">→</span></span>
+            </div>
+            <figure class="math-card__media">
+              <img src="cosmos/nuclear-feature.webp" width="1440" height="900" alt="Цифровой стенд 11Б91 / РД-0410: разрез макета ядерного ракетного двигателя" loading="lazy">
+            </figure>
+          </a>
+          <a class="math-card" href="atmosphere-physics.html" data-reveal>
+            <div class="math-card__body">
+              <span class="math-card__label">Разбор · физика атмосферы</span>
+              <h3>Атмосфера: от гидростатики до циклона</h3>
+              <p class="math-card__desc">Шкала высот, сухая адиабата, геострофический ветер и завихренность. Читаем карты GFS и отделяем прогноз от диагностики.</p>
+              <p class="math-card__formula" aria-hidden="true">dp/dz = −ρg · f = 2Ω sin φ · ζ = ∇²ψ</p>
+              <span class="math-card__cta">Открыть разбор <span aria-hidden="true">→</span></span>
+            </div>
+            <figure class="math-card__media">
+              <img src="cosmos/atmosphere-feature.webp" width="1280" height="757" alt="Стенд «Атмосфера по данным GFS»: глобус с ветром и циклоном" loading="lazy">
+            </figure>
+          </a>
+          <a class="math-card" href="astrophysics.html" data-reveal>
+            <div class="math-card__body">
+              <span class="math-card__label">Разбор · астрофизика</span>
+              <h3>Звёзды, чёрные дыры и галактики</h3>
+              <p class="math-card__desc">Уравнения звёздной структуры, метрика Шварцшильда, кривая вращения и масштабный фактор Вселенной. Четыре среза математической физики космоса.</p>
+              <p class="math-card__formula" aria-hidden="true">L = 4πR²σT⁴ · rₛ = 2GM/c² · H² = 8πGρ/3</p>
+              <span class="math-card__cta">Открыть разбор <span aria-hidden="true">→</span></span>
+            </div>
+            <figure class="math-card__media">
+              <img src="cosmos/astrophysics-feature.webp" width="1280" height="757" alt="Сцена Harness 3D: тень чёрной дыры Стрелец A* и линзированный аккреционный диск" loading="lazy">
+            </figure>
+          </a>
+        </div>
       </div>
     </section>
   </main>
@@ -442,7 +480,7 @@
       </div>
       <div class="site-footer__links">
         <a href="https://yunusovt983-art.github.io/3d_harness/">Общий атлас Harness 3D</a>
-        <a href="nuclear-rocket.html">Математическая физика: ядерные двигатели</a>
+        <a href="#math-physics">Математическая физика: три разбора</a>
         <a href="https://github.com/yunusovt983-art/3d_cosmos" target="_blank" rel="noopener">Репозиторий сайта <span aria-hidden="true">↗</span></a>
         <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
       </div>

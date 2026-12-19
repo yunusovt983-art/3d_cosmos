@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Астрофизика — математическая физика | Harness 3D</title>
+  <meta name="description" content="Математическая физика звёзд, чёрных дыр и галактик: гидростатика, Лейн–Эмден, метрика Шварцшильда, кривая вращения и космология.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://yunusovt983-art.github.io/3d_cosmos/astrophysics.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Harness 3D">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Астрофизика — математическая физика | Harness 3D">
+  <meta property="og:description" content="Математическая физика звёзд, чёрных дыр и галактик: гидростатика, Лейн–Эмден, метрика Шварцшильда, кривая вращения и космология.">
+  <meta property="og:url" content="https://yunusovt983-art.github.io/3d_cosmos/astrophysics.html">
+  <meta property="og:image" content="https://yunusovt983-art.github.io/3d_cosmos/cosmos/og/astrophysics.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Астрофизика Harness 3D: звёзды, чёрные дыры, галактики и уравнения">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Астрофизика — математическая физика | Harness 3D">
+  <meta name="twitter:description" content="Математическая физика звёзд, чёрных дыр и галактик: гидростатика, Лейн–Эмден, метрика Шварцшильда, кривая вращения и космология.">
+  <meta name="twitter:image" content="https://yunusovt983-art.github.io/3d_cosmos/cosmos/og/astrophysics.jpg">
+  <meta name="twitter:image:alt" content="Астрофизика Harness 3D: звёзды, чёрные дыры, галактики и уравнения">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<style>
+:root{
+  --bg:#f6f5f8; --surface:#ffffff; --ink:#26242b; --muted:#6b6874; --line:#dedce4;
+  --accent:#64419b; --ok:#176b65; --warn:#b7791f; --info:#245a91; --bad:#b3343a;
+  --display:'Fraunces',Georgia,serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#17151b; --surface:#201e26; --ink:#ece9f1; --muted:#9a97a6; --line:#34313d;
+  --accent:#b497e6; --ok:#4fc0b6; --warn:#e0a94a; --info:#7fb3ea; --bad:#ef7f84; color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body);overflow-x:clip}
+.wrap{display:flex;flex-direction:column;gap:24px;max-width:1120px;margin:0 auto;padding:14px 18px 56px}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5.2vw,50px);line-height:1.06;margin:6px 0 14px;max-width:22ch}
+h2{font-size:clamp(25px,3.2vw,34px);line-height:1.12;margin:0 0 12px}
+h3{font-size:19px;line-height:1.25;margin:20px 0 8px}
+p{margin:0 0 12px}
+a{color:var(--info)}
+a:hover{text-decoration-thickness:2px}
+.home{display:inline-block;align-self:flex-start;font:500 13px/1.3 var(--body);color:var(--ink);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.eyebrow{margin:8px 0 0;font:500 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:clamp(16px,1.7vw,19px);line-height:1.5;color:var(--muted);max-width:76ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0 0}
+.stats div{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 14px}
+.stats dt{font-size:12px;line-height:1.3;color:var(--muted)}
+.stats dd{margin:3px 0 0;font:600 23px/1.2 var(--mono);letter-spacing:-.04em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:6px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0;font-size:13.5px}
+.toc a{text-decoration:none;color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.note{border-left:3px solid var(--warn);padding:2px 0 2px 14px;color:var(--muted);font-size:14.5px}
+.figure{margin:16px 0 0}
+.figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+.figure figcaption{margin-top:7px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.tex{overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:10px 0}
+.katex{font-size:1.02em}.katex-display{margin:8px 0;max-width:100%;overflow-x:auto;overflow-y:hidden;padding-bottom:.3em}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}
+thead th{font:600 11px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-family:var(--mono);white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+ul.plain{margin:8px 0 0;padding-left:18px}
+ul.plain li{margin:6px 0}
+details.quiz{border-left:3px solid var(--warn);padding:4px 0 4px 14px}
+details.quiz summary{cursor:pointer;color:var(--accent);font-weight:500}
+details.quiz p{margin-top:10px}
+.src{font-size:13px;line-height:1.5;color:var(--muted)}
+.src code{font:12.5px var(--mono);overflow-wrap:anywhere}
+.footer{border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+code{font:13px var(--mono);overflow-wrap:anywhere}
+@media(max-width:700px){.wrap{padding:12px 14px 42px}h1{font-size:32px}th,td{padding:8px 9px}}
+</style>
+<link rel="icon" href="cosmos/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/#organization",
+      "name": "Harness 3D",
+      "url": "https://yunusovt983-art.github.io/3d_harness/",
+      "description": "Публичная витрина космического направления Harness 3D.",
+      "sameAs": [
+        "https://github.com/yunusovt983-art/3d_cosmos",
+        "https://github.com/yunusovt983-art/Harness_3D"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/#website",
+      "url": "https://yunusovt983-art.github.io/3d_cosmos/",
+      "name": "Космос — 3D-атлас Harness 3D",
+      "description": "3D-атлас космоса Harness 3D: Солнечная система, планеты и Луна, Млечный Путь с чёрной дырой Sgr A* и магнитосфера Земли. Не картинка — расчёт.",
+      "inLanguage": "ru-RU",
+      "publisher": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/astrophysics.html#webpage",
+      "url": "https://yunusovt983-art.github.io/3d_cosmos/astrophysics.html",
+      "name": "Астрофизика — математическая физика | Harness 3D",
+      "description": "Математическая физика звёзд, чёрных дыр и галактик: гидростатика, Лейн–Эмден, метрика Шварцшильда, кривая вращения и космология.",
+      "inLanguage": "ru-RU",
+      "isPartOf": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#website"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Астрофизика"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://yunusovt983-art.github.io/3d_cosmos/cosmos/og/astrophysics.jpg",
+        "width": 1200,
+        "height": 630,
+        "caption": "Астрофизика Harness 3D: звёзды, чёрные дыры, галактики и уравнения"
+      },
+      "breadcrumb": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/astrophysics.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/astrophysics.html#learning"
+      },
+      "dateModified": "2026-12-19",
+      "publisher": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/astrophysics.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Космос",
+          "item": "https://yunusovt983-art.github.io/3d_cosmos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Астрофизика",
+          "item": "https://yunusovt983-art.github.io/3d_cosmos/astrophysics.html"
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/astrophysics.html#learning",
+      "name": "Астрофизика",
+      "url": "https://yunusovt983-art.github.io/3d_cosmos/astrophysics.html",
+      "description": "Математическая физика звёзд, чёрных дыр и галактик: гидростатика, Лейн–Эмден, метрика Шварцшильда, кривая вращения и космология.",
+      "isAccessibleForFree": true,
+      "inLanguage": "ru-RU",
+      "isPartOf": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#website"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Астрофизика"
+      },
+      "dateModified": "2026-12-19",
+      "publisher": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#organization"
+      },
+      "learningResourceType": "Учебный разбор по математической физике",
+      "educationalLevel": "старшая школа и вуз",
+      "teaches": "Астрофизика"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<main class="wrap">
+  <a class="home" href="index.html">← Космос</a>
+
+  <header>
+    <p class="eyebrow">Математическая физика · Harness 3D</p>
+    <h1>Астрофизика: звёзды, чёрные дыры, галактики</h1>
+    <p class="lead">Астрофизика — те же уравнения, что и в физике, но на масштабах звёзд и галактик: гидростатика держит звезду, метрика Шварцшильда задаёт горизонт событий, потенциал галактики — кривую вращения. Ниже — четыре среза математической физики космоса и числа, которые можно проверить.</p>
+    <dl class="stats">
+      <div><dt>радиус Солнца, IAU</dt><dd>6,957·10⁸ м</dd></div>
+      <div><dt>светимость Солнца</dt><dd>3,828·10²⁶ Вт</dd></div>
+      <div><dt>масса Sgr A*</dt><dd>4,297·10⁶ M☉</dd></div>
+      <div><dt>rₛ Sgr A*</dt><dd>1,27·10⁷ км</dd></div>
+      <div><dt>T<sub>H</sub> при 1 M☉</dt><dd>6,17·10⁻⁸ К</dd></div>
+    </dl>
+  </header>
+
+  <nav class="toc" aria-label="Содержание страницы">
+    <a href="#stars">1 · Звёзды</a>
+    <a href="#blackholes">2 · Чёрные дыры</a>
+    <a href="#galaxies">3 · Галактики</a>
+    <a href="#cosmology">4 · Космология</a>
+    <a href="#limits">5 · Границы</a>
+    <a href="#check">Проверь себя</a>
+    <a href="#sources">Источники</a>
+  </nav>
+
+  <section id="stars" aria-labelledby="stars-title">
+    <h2 id="stars-title">1 · Звезда как решение четырёх уравнений</h2>
+    <p>В квазистационарной звезде масса, давление, светимость и температура связаны системой из четырёх дифференциальных уравнений:</p>
+    <div class="tex" data-display="1" data-tex="\frac{dm}{dr}=4\pi r^2\rho,\qquad \frac{dP}{dr}=-\frac{Gm\rho}{r^2}"></div>
+    <div class="tex" data-display="1" data-tex="\frac{dL}{dr}=4\pi r^2\rho\,\varepsilon,\qquad \frac{dT}{dr}=-\frac{3\kappa\rho L}{16\pi ac\,r^2T^3}"></div>
+    <p>Первое — определение массы, второе — гидростатическое равновесие, третье — выделение энергии <span class="tex" data-tex="\varepsilon"></span> на килограмм, четвёртое — лучистый перенос при непрозрачности <span class="tex" data-tex="\kappa"></span> и постоянной плотности излучения <span class="tex" data-tex="a=4\sigma/c"></span>. Систему замыкают уравнением состояния <span class="tex" data-tex="P(\rho,T,\{X_i\})"></span> и граничными условиями <span class="tex" data-tex="m(0)=0"></span>, <span class="tex" data-tex="L(0)=0"></span>, <span class="tex" data-tex="P(R)=0"></span>. В уравнении переноса из-за большой оптической толщины звезда почти не светит «изнутри»; наружу выходит поток с поверхности:</p>
+    <div class="tex" data-display="1" data-tex="L=4\pi R^2\sigma T_{\mathrm{eff}}^4"></div>
+    <p>Для Солнца <span class="tex" data-tex="R=6{,}957\cdot10^8\ \text{м}"></span>, <span class="tex" data-tex="T_{\mathrm{eff}}=5772\ \text{K}"></span> по IAU 2015 дают <span class="tex" data-tex="L=3{,}828\cdot10^{26}\ \text{Вт}"></span> — это тест, а не подгонка.</p>
+    <p>Для политропного уравнения состояния <span class="tex" data-tex="P=K\rho^{1+1/n}"></span> гидростатика сворачивается к уравнению Лейна–Эмдена:</p>
+    <div class="tex" data-display="1" data-tex="\frac1{x^2}\frac{d}{dx}\left(x^2\frac{d\theta}{dx}\right)=-\theta^n"></div>
+    <p>Радиус звезды — первый ноль <span class="tex" data-tex="\theta"></span>: <span class="tex" data-tex="x_1=\sqrt6"></span> при <span class="tex" data-tex="n=0"></span>, <span class="tex" data-tex="\pi"></span> при <span class="tex" data-tex="n=1"></span>, <span class="tex" data-tex="3{,}65375"></span> при <span class="tex" data-tex="n=1{,}5"></span>, <span class="tex" data-tex="6{,}89685"></span> при <span class="tex" data-tex="n=3"></span>. При <span class="tex" data-tex="n\ge5"></span> конечного радиуса нет. Решатель в Harness_3D интегрирует <span class="tex" data-tex="\theta_{xx}=-\theta^n-2\theta_x/x"></span> методом RK4 с рядом около центра и находит корень Эрмитовой интерполяцией.</p>
+    <p class="note">Гравитационно связанная система подчиняется вириальной теореме: <span class="tex" data-tex="2K+U=0"></span>. Поэтому нагрев звезды не просто повышает температуру, а заставляет её расширяться и светить; у таких систем отрицательная теплоёмкость. Уравнения выше — для сферически-симметричной, не вращающейся звезды без магнитных полей.</p>
+  </section>
+
+  <section id="blackholes" aria-labelledby="blackholes-title">
+    <h2 id="blackholes-title">2 · Чёрная дыра: метрика и горизонт</h2>
+    <p>Вне сферически-симметричного тела вакуумное решение Эйнштейна — метрика Шварцшильда. В координатах <span class="tex" data-tex="(t,r,\theta,\varphi)"></span>:</p>
+    <div class="tex" data-display="1" data-tex="ds^2=-\left(1-\frac{r_s}{r}\right)c^2dt^2+\frac{dr^2}{1-r_s/r}+r^2d\Omega^2,\qquad r_s=\frac{2GM}{c^2}"></div>
+    <p>Координата <span class="tex" data-tex="r_s"></span> — гравитационный радиус, где <span class="tex" data-tex="g_{tt}=0"></span>. Для Солнца это 2,95 км, для Земли — 8,87 мм, для Sgr A* при массе <span class="tex" data-tex="4{,}297\cdot10^6\ M_\odot"></span> — <span class="tex" data-tex="1{,}27\cdot10^7\ \text{км}\approx0{,}085\ \text{а.е.}"></span>. Ниже <span class="tex" data-tex="r_s"></span> нет статических поверхностей: горизонт — это не «материальная сфера», а световой барьер.</p>
+    <div class="tex" data-display="1" data-tex="r_{\mathrm{ph}}=\frac{3GM}{c^2}=\frac32r_s,\qquad r_{\mathrm{ISCO}}=\frac{6GM}{c^2}=3r_s,\qquad b_c=3\sqrt3\,\frac{GM}{c^2}"></div>
+    <p>Фотонная сфера, ISCO и критический прицельный параметр <span class="tex" data-tex="b_c"></span> задают тень на фоне неба. Её видимый угловой диаметр для далёкого наблюдателя:</p>
+    <div class="tex" data-display="1" data-tex="\theta_{\mathrm{sh}}\approx\frac{2\sqrt{27}\,GM}{c^2D}"></div>
+    <p>Для Sgr A* на расстоянии 8,277 кпк это около 53 мкс дуги; EHT 2022 измерил кольцо <span class="tex" data-tex="51{,}8\pm2{,}3"></span> мкс. У Керра при безразмерном спине 0,998 прямая ISCO сжимается примерно до <span class="tex" data-tex="1{,}24\,GM/c^2"></span>. Орбита звезды S2 вблизи Sgr A* даёт ту же теорию через прецессию перицентра <span class="tex" data-tex="\Delta\varphi=6\pi GM/[c^2a(1-e^2)]"></span> — около 12′ за оборот.</p>
+    <figure class="figure">
+      <img src="cosmos/astrophysics-feature.webp" width="1280" height="757" alt="Сцена Harness 3D: тень чёрной дыры Стрелец A*, линзированный аккреционный диск и контур Шварцшильда" loading="lazy">
+      <figcaption>Сцена «Галактика и чёрная дыра»: камера у <span class="tex" data-tex="15\,r_s"></span>, показаны тень, фотонное кольцо и линзированный диск. Сцена считает трассировку луча в метрике Шварцшильда; тонкий диск — модель.</figcaption>
+    </figure>
+    <h3>Ещё два числа</h3>
+    <div class="tex" data-display="1" data-tex="T_H=\frac{\hbar c^3}{8\pi GMk_B}\approx\frac{6{,}17\cdot10^{-8}\ \text{K}}{M/M_\odot},\qquad L_{\mathrm{Edd}}=\frac{4\pi GMm_pc}{\sigma_T}"></div>
+    <p>Температура Хокинга для Sgr A* — <span class="tex" data-tex="1{,}44\cdot10^{-14}\ \text{K}"></span>, для чёрной дыры 10 M☉ — <span class="tex" data-tex="6{,}17\cdot10^{-9}\ \text{K}"></span>; в обоих случаях она микроскопична. Предел Эддингтона для одной солнечной массы — <span class="tex" data-tex="1{,}257\cdot10^{31}\ \text{Вт}"></span> (около <span class="tex" data-tex="3{,}3\cdot10^4\ L_\odot"></span>). Это не свойство горизонта, а баланс давления излучения на электроны и силы тяжести.</p>
+    <p class="note">Метрика Шварцшильда — вакуумное решение без вращения и электрического заряда. Реальная Sgr A* вращается и окружена разреженным потоком RIAF; тонкий аккреционный диск на сцене — модель, а не наблюдение. EHT измеряет именно кольцо тени, а не «фотографирует горизонт».</p>
+  </section>
+
+  <section id="galaxies" aria-labelledby="galaxies-title">
+    <h2 id="galaxies-title">3 · Галактика: потенциал и кривая вращения</h2>
+    <p>Для круговой орбиты в буквальном (не релятивистском) приближении центростремительное ускорение даёт градиент потенциала. Поэтому <b>кривая вращения</b> — это прямая функция потенциала:</p>
+    <div class="tex" data-display="1" data-tex="\frac{v_c^2(R)}{R}=\frac{\partial\Phi}{\partial R}\bigg|_{z=0},\qquad v_c(R)=\sqrt{R\frac{\partial\Phi}{\partial R}}"></div>
+    <p>Модель сцены складывает потенциал из ядра и балджа Хернквиста, диска Миямото–Нагаи и гало NFW. Диск и гало различаются формой: у NFW плотность <span class="tex" data-tex="\rho\propto (r/r_s)^{-1}(1+r/r_s)^{-2}"></span>, она падает медленно. В окрестности Солнца расчётная скорость около 229,6 км/с (скриншот ниже) — сравнимо с измерением Eilers et al. 2019, около <span class="tex" data-tex="229\ \text{км/с}"></span> на <span class="tex" data-tex="R_0=8{,}277\ \text{кпк}"></span>.</p>
+    <figure class="figure">
+      <img src="cosmos/astrophysics-galaxy.webp" width="1280" height="757" alt="Сцена «Млечный Путь» Harness 3D: спиральные рукава, перемычка, путь Солнца и кривая вращения" loading="lazy">
+      <figcaption>Сцена «Млечный Путь»: четыре логарифмических рукава, балдж Хернквиста и перемычка. В таблице справа — скорость 229,6 км/с и радиус Солнца 8,834 кпк.</figcaption>
+    </figure>
+    <p>Если бы вся масса была в видимом диске, <span class="tex" data-tex="v_c"></span> падала бы как <span class="tex" data-tex="R^{-1/2}"></span> за его краем. Почти плоская кривая требует дополнительной массы в гало. Это вывод в рамках ньютоновской гравитации после вычитания видимой материи; он называют аргументом за тёмную материю, но сама кривая не говорит, из каких частиц состоит гало.</p>
+    <p class="note">Сцена считает <span class="tex" data-tex="v_c"></span> из выбранного потенциала, а не интегрирует полный N-body. Потенциал, <span class="tex" data-tex="R_0"></span> и масса Sgr A* — исходные допущения; подгонка статуса тёмной материи здесь не проверяется.</p>
+  </section>
+
+  <section id="cosmology" aria-labelledby="cosmology-title">
+    <h2 id="cosmology-title">4 · Космология: масштабный фактор</h2>
+    <p>Однородная и изотропная Вселенная описывается метрикой Фридмана–Леметра–Робертсона–Уокера. Её динамика зависит только от масштабного фактора <span class="tex" data-tex="a(t)"></span>:</p>
+    <div class="tex" data-display="1" data-tex="H^2=\left(\frac{\dot a}{a}\right)^2=\frac{8\pi G}{3}\rho-\frac{kc^2}{a^2}+\frac{\Lambda c^2}{3}"></div>
+    <div class="tex" data-display="1" data-tex="\frac{\ddot a}{a}=-\frac{4\pi G}{3}\left(\rho+\frac{3p}{c^2}\right)+\frac{\Lambda c^2}{3}"></div>
+    <p>Первое уравнение — ограничение (энергия), второе — ускорение. Красное смещение связано с историей расширения: <span class="tex" data-tex="1+z=a_0/a"></span>. Для плоской Вселенной без <span class="tex" data-tex="\Lambda"></span> материя даёт <span class="tex" data-tex="a\propto t^{2/3}"></span>, излучение — <span class="tex" data-tex="a\propto t^{1/2}"></span>. При <span class="tex" data-tex="H_0\approx70\ \text{км}/(\text{с}\cdot\text{Мпк})"></span> хаббловское время <span class="tex" data-tex="1/H_0\approx14\ \text{млрд лет}"></span>. Это порядок возраста, а не точное значение: состав и <span class="tex" data-tex="\Lambda"></span> меняют интеграл.</p>
+    <p>Эти уравнения — крупномасштабная астрофизика: они не описывают отдельную звезду или галактику, но задают фон, на котором считаются расстояния и красные смещения. Важно, что <span class="tex" data-tex="\rho"></span> здесь — средняя плотность по Вселенной, а не плотность в конкретной точке.</p>
+  </section>
+
+  <section id="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">5 · Границы</h2>
+    <ul class="plain">
+      <li><b>Звёзды.</b> Уравнения предполагают сферическую симметрию и квазистатику; вращение, магнитное поле, трёхмерная конвекция и перенос излучения учитываются лишь через замыкания. Политропы — модельный класс, а не полная модель Солнца.</li>
+      <li><b>Чёрные дыры.</b> Шварцшильд и Керр — точные вакуумные решения ОТО; числа для Sgr A* взяты из открытых измерений GRAVITY и EHT. Сцена рисует модель тонкого диска, а не изображение телескопа.</li>
+      <li><b>Галактика.</b> Потенциал — сумма подогнанных компонент; <span class="tex" data-tex="v_c(R)"></span> считается по нему. Это не N-body и не доказательство конкретного тёмного вещества.</li>
+      <li><b>Космология.</b> FLRW предполагает однородность и изотропность на больших масштабах; параметры <span class="tex" data-tex="H_0"></span>, <span class="tex" data-tex="\Omega_m"></span>, <span class="tex" data-tex="\Omega_\Lambda"></span> — из наблюдений, а не из приведённых уравнений.</li>
+    </ul>
+  </section>
+
+  <section id="check" aria-labelledby="check-title">
+    <h2 id="check-title">Проверь себя</h2>
+    <details class="quiz">
+      <summary>Во сколько раз радиус Шварцшильда Sgr A* меньше орбиты Меркурия?</summary>
+      <p><b>Ответ.</b> <span class="tex" data-tex="r_s\approx1{,}27\cdot10^7\ \text{км}"></span> ≈ 0,085 а.е., большая полуось Меркурия <span class="tex" data-tex="\approx0{,}387\ \text{а.е.}"></span>. Отношение около 4,6. Порядок «в пять раз» — удобная оценка, но для проверки нужна сама а.е.</p>
+    </details>
+    <details class="quiz">
+      <summary>Почему <span class="tex" data-tex="L=4\pi R^2\sigma T_{\mathrm{eff}}^4"></span> — проверка, а не определение?</summary>
+      <p><b>Ответ.</b> Для Солнца <span class="tex" data-tex="R"></span> и <span class="tex" data-tex="T_{\mathrm{eff}}"></span> известны из независимых измерений; подстановка даёт <span class="tex" data-tex="3{,}828\cdot10^{26}\ \text{Вт}"></span>, совпадающее с IAU-номиналом <span class="tex" data-tex="L_\odot"></span>. Если бы формула была определением, совпадение не было бы проверкой.</p>
+    </details>
+    <details class="quiz">
+      <summary>Почему плоская кривая вращения — аргумент за гало, а не за точечную массу?</summary>
+      <p><b>Ответ.</b> Вне сферически-симметричной массы <span class="tex" data-tex="v_c^2=GM/R"></span>, то есть скорость падает как <span class="tex" data-tex="R^{-1/2}"></span>. Наблюдаемая скорость почти не падает; значит, на больших радиусах должна быть масса, растущая пропорционально <span class="tex" data-tex="R"></span> (примерно <span class="tex" data-tex="\rho\propto R^{-2}"></span>). Это следствие из гравитации, а не из готового ответа про частицы.</p>
+    </details>
+  </section>
+
+  <footer class="footer" id="sources">
+    <h2>Источники и продолжение</h2>
+    <p class="src">Числа и формулы: IAU 2015 B3 (номиналы Солнца); GRAVITY 2022 (<span class="tex" data-tex="M=4{,}297\cdot10^6\ M_\odot"></span>, <span class="tex" data-tex="R_0=8{,}277"></span> кпк); EHT 2022 (кольцо 51,8 ± 2,3 мкс дуги); Eilers et al. 2019 (кривая вращения). Уравнения строения звёзд — Ландау, Лифшиц, «Гидродинамика», и стандартный курс звёздной структуры; метрика Шварцшильда — точное решение уравнений Эйнштейна. Модели Harness_3D: <code>crates/math_physics/src/stellar.rs</code>, <code>geodesic.rs</code>, <code>connection.rs</code>, страницы <a href="galaxy.html">галактики</a> и <a href="planet-sun.html">Солнца</a>.</p>
+    <p class="src">Связанные разборы: <a href="nuclear-rocket.html">ядерные ракетные двигатели</a>, <a href="atmosphere-physics.html">физика атмосферы</a>. Карта уравнений: <a href="https://yunusovt983-art.github.io/3d_harness/math.html">Уравнения математической физики Harness 3D</a>.</p>
+    <p class="src">Автор — Harness 3D. Срез 19.12.2026. Учебный разбор, а не заявление об открытии.</p>
+  </footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+(function () {
+  if (!window.katex) return;
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    try {
+      window.katex.render(el.dataset.tex, el, {
+        displayMode: el.dataset.display === '1',
+        throwOnError: false,
+        strict: false
+      });
+    } catch (err) {
+      el.textContent = el.dataset.tex;
+    }
+  });
+})();
+</script>
+</body>
+</html>

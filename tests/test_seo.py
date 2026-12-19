@@ -25,6 +25,7 @@ SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 ORG_ID = BASE + "#organization"
 WEBSITE_ID = BASE + "#website"
 NOINDEX_PAGES = {"404.html"}
+ARTICLE_PAGES = {"nuclear-rocket.html", "atmosphere-physics.html", "astrophysics.html"}
 
 
 def page_files():
@@ -232,8 +233,8 @@ class SeoTests(unittest.TestCase):
             self.assertEqual([i.get("position") for i in items], list(range(1, len(items) + 1)))
             self.assertEqual(items[0].get("item"), BASE, f"{name}: first crumb must lead home")
             self.assertEqual(items[-1].get("item"), canonical_for(name), f"{name}: last crumb must be self")
-            if name == "nuclear-rocket.html":
-                # The math-physics article is a learning resource, not an app.
+            if name in ARTICLE_PAGES:
+                # The math-physics articles are learning resources, not apps.
                 resources = node_of(nodes, "LearningResource")
                 self.assertEqual(len(resources), 1, f"{name}: one LearningResource expected")
                 resource = resources[0]
@@ -260,10 +261,27 @@ class SeoTests(unittest.TestCase):
         for term in ("РД-0410", "кинетик", "сопло", "удельный импульс"):
             self.assertIn(term, body, f"nuclear-rocket.html: topic term missing: {term}")
 
-    def test_nuclear_page_is_not_a_scene_webapp(self):
-        nodes = self.all_nodes.get("nuclear-rocket.html", [])
-        self.assertFalse(node_of(nodes, "WebApplication"), "article must not pretend to be a WebApplication")
-        self.assertTrue(node_of(nodes, "LearningResource"), "article needs a LearningResource node")
+    def test_articles_are_not_scene_webapps(self):
+        for name in sorted(ARTICLE_PAGES):
+            nodes = self.all_nodes.get(name, [])
+            self.assertFalse(node_of(nodes, "WebApplication"), f"{name}: article must not be a WebApplication")
+            self.assertTrue(node_of(nodes, "LearningResource"), f"{name}: article needs a LearningResource node")
+
+    def test_atmosphere_physics_page_exists(self):
+        self.assertIn("atmosphere-physics.html", self.pages, "atmosphere math-physics page is missing")
+        page = self.pages["atmosphere-physics.html"]
+        self.assertIn("атмосфер", page.h1.lower())
+        body = (ROOT / "atmosphere-physics.html").read_text(encoding="utf-8")
+        for term in ("гидростат", "адиабат", "геостроф", "вихр"):
+            self.assertIn(term, body.lower(), f"atmosphere-physics.html: topic term missing: {term}")
+
+    def test_astrophysics_page_exists(self):
+        self.assertIn("astrophysics.html", self.pages, "astrophysics math-physics page is missing")
+        page = self.pages["astrophysics.html"]
+        self.assertIn("Астрофизика", page.h1)
+        body = (ROOT / "astrophysics.html").read_text(encoding="utf-8")
+        for term in ("Шварцшильд", "Лейн", "звезд", "галактик"):
+            self.assertIn(term, body, f"astrophysics.html: topic term missing: {term}")
 
     def test_index_jsonld_lists_every_scene(self):
         nodes = self.all_nodes["index.html"]

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Физика атмосферы — математическая физика | Harness 3D</title>
+  <meta name="description" content="Физика атмосферы: гидростатическое равновесие, шкала высот, сухоадиабатический градиент, геострофический ветер и вихрь. Уравнения и числа.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://yunusovt983-art.github.io/3d_cosmos/atmosphere-physics.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Harness 3D">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Физика атмосферы — математическая физика | Harness 3D">
+  <meta property="og:description" content="Физика атмосферы: гидростатическое равновесие, шкала высот, сухоадиабатический градиент, геострофический ветер и вихрь. Уравнения и числа.">
+  <meta property="og:url" content="https://yunusovt983-art.github.io/3d_cosmos/atmosphere-physics.html">
+  <meta property="og:image" content="https://yunusovt983-art.github.io/3d_cosmos/cosmos/og/atmosphere-physics.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Физика атмосферы Harness 3D: гидростатика, адиабата, геострофический ветер и вихрь">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Физика атмосферы — математическая физика | Harness 3D">
+  <meta name="twitter:description" content="Физика атмосферы: гидростатическое равновесие, шкала высот, сухоадиабатический градиент, геострофический ветер и вихрь. Уравнения и числа.">
+  <meta name="twitter:image" content="https://yunusovt983-art.github.io/3d_cosmos/cosmos/og/atmosphere-physics.jpg">
+  <meta name="twitter:image:alt" content="Физика атмосферы Harness 3D: гидростатика, адиабата, геострофический ветер и вихрь">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<style>
+:root{
+  --bg:#f6f5f8; --surface:#ffffff; --ink:#26242b; --muted:#6b6874; --line:#dedce4;
+  --accent:#64419b; --ok:#176b65; --warn:#b7791f; --info:#245a91; --bad:#b3343a;
+  --display:'Fraunces',Georgia,serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#17151b; --surface:#201e26; --ink:#ece9f1; --muted:#9a97a6; --line:#34313d;
+  --accent:#b497e6; --ok:#4fc0b6; --warn:#e0a94a; --info:#7fb3ea; --bad:#ef7f84; color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body);overflow-x:clip}
+.wrap{display:flex;flex-direction:column;gap:24px;max-width:1120px;margin:0 auto;padding:14px 18px 56px}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5.2vw,50px);line-height:1.06;margin:6px 0 14px;max-width:22ch}
+h2{font-size:clamp(25px,3.2vw,34px);line-height:1.12;margin:0 0 12px}
+h3{font-size:19px;line-height:1.25;margin:20px 0 8px}
+p{margin:0 0 12px}
+a{color:var(--info)}
+a:hover{text-decoration-thickness:2px}
+.home{display:inline-block;align-self:flex-start;font:500 13px/1.3 var(--body);color:var(--ink);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.eyebrow{margin:8px 0 0;font:500 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:clamp(16px,1.7vw,19px);line-height:1.5;color:var(--muted);max-width:76ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0 0}
+.stats div{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 14px}
+.stats dt{font-size:12px;line-height:1.3;color:var(--muted)}
+.stats dd{margin:3px 0 0;font:600 23px/1.2 var(--mono);letter-spacing:-.04em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:6px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0;font-size:13.5px}
+.toc a{text-decoration:none;color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.note{border-left:3px solid var(--warn);padding:2px 0 2px 14px;color:var(--muted);font-size:14.5px}
+.figure{margin:16px 0 0}
+.figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+.figure figcaption{margin-top:7px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.tex{overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:10px 0}
+.katex{font-size:1.02em}.katex-display{margin:8px 0;max-width:100%;overflow-x:auto;overflow-y:hidden;padding-bottom:.3em}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:14px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}
+thead th{font:600 11px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-family:var(--mono);white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+ul.plain{margin:8px 0 0;padding-left:18px}
+ul.plain li{margin:6px 0}
+details.quiz{border-left:3px solid var(--warn);padding:4px 0 4px 14px}
+details.quiz summary{cursor:pointer;color:var(--accent);font-weight:500}
+details.quiz p{margin-top:10px}
+.src{font-size:13px;line-height:1.5;color:var(--muted)}
+.src code{font:12.5px var(--mono);overflow-wrap:anywhere}
+.footer{border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+code{font:13px var(--mono);overflow-wrap:anywhere}
+@media(max-width:700px){.wrap{padding:12px 14px 42px}h1{font-size:32px}th,td{padding:8px 9px}}
+</style>
+<link rel="icon" href="cosmos/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/#organization",
+      "name": "Harness 3D",
+      "url": "https://yunusovt983-art.github.io/3d_harness/",
+      "description": "Публичная витрина космического направления Harness 3D.",
+      "sameAs": [
+        "https://github.com/yunusovt983-art/3d_cosmos",
+        "https://github.com/yunusovt983-art/Harness_3D"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/#website",
+      "url": "https://yunusovt983-art.github.io/3d_cosmos/",
+      "name": "Космос — 3D-атлас Harness 3D",
+      "description": "3D-атлас космоса Harness 3D: Солнечная система, планеты и Луна, Млечный Путь с чёрной дырой Sgr A* и магнитосфера Земли. Не картинка — расчёт.",
+      "inLanguage": "ru-RU",
+      "publisher": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/atmosphere-physics.html#webpage",
+      "url": "https://yunusovt983-art.github.io/3d_cosmos/atmosphere-physics.html",
+      "name": "Физика атмосферы — математическая физика | Harness 3D",
+      "description": "Физика атмосферы: гидростатическое равновесие, шкала высот, сухоадиабатический градиент, геострофический ветер и вихрь. Уравнения и числа.",
+      "inLanguage": "ru-RU",
+      "isPartOf": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#website"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Физика атмосферы"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://yunusovt983-art.github.io/3d_cosmos/cosmos/og/atmosphere-physics.jpg",
+        "width": 1200,
+        "height": 630,
+        "caption": "Физика атмосферы Harness 3D: гидростатика, адиабата, геострофический ветер и вихрь"
+      },
+      "breadcrumb": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/atmosphere-physics.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/atmosphere-physics.html#learning"
+      },
+      "dateModified": "2026-12-19",
+      "publisher": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/atmosphere-physics.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Космос",
+          "item": "https://yunusovt983-art.github.io/3d_cosmos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Физика атмосферы",
+          "item": "https://yunusovt983-art.github.io/3d_cosmos/atmosphere-physics.html"
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://yunusovt983-art.github.io/3d_cosmos/atmosphere-physics.html#learning",
+      "name": "Физика атмосферы",
+      "url": "https://yunusovt983-art.github.io/3d_cosmos/atmosphere-physics.html",
+      "description": "Физика атмосферы: гидростатическое равновесие, шкала высот, сухоадиабатический градиент, геострофический ветер и вихрь. Уравнения и числа.",
+      "isAccessibleForFree": true,
+      "inLanguage": "ru-RU",
+      "isPartOf": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#website"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Физика атмосферы"
+      },
+      "dateModified": "2026-12-19",
+      "publisher": {
+        "@id": "https://yunusovt983-art.github.io/3d_cosmos/#organization"
+      },
+      "learningResourceType": "Учебный разбор по математической физике",
+      "educationalLevel": "старшая школа и вуз",
+      "teaches": "Физика атмосферы"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<main class="wrap">
+  <a class="home" href="index.html">← Космос</a>
+
+  <header>
+    <p class="eyebrow">Математическая физика · Harness 3D</p>
+    <h1>Физика атмосферы: от гидростатики до циклона</h1>
+    <p class="lead">Атмосфера — тонкий слой газа на вращающейся сфере. Давление, температура и ветер связаны несколькими уравнениями: гидростатика, адиабата, геострофический баланс и вихрь. Ниже — минимальный набор, с которым можно читать карты GFS и не путать модель с измерением.</p>
+    <dl class="stats">
+      <div><dt>шкала высот, 288 K</dt><dd>8,43 км</dd></div>
+      <div><dt>сухая адиабата</dt><dd>9,76 К/км</dd></div>
+      <div><dt>f на 45° широты</dt><dd>1,03·10⁻⁴ с⁻¹</dd></div>
+      <div><dt>1000 → 500 гПа, 255 K</dt><dd>5,17 км</dd></div>
+      <div><dt>геостроф. ветер, 4 гПа/100 км</dt><dd>32 м/с</dd></div>
+    </dl>
+  </header>
+
+  <nav class="toc" aria-label="Содержание страницы">
+    <a href="#hydro">1 · Гидростатика</a>
+    <a href="#adiabat">2 · Адиабата</a>
+    <a href="#wind">3 · Кориолис и ветер</a>
+    <a href="#vorticity">4 · Вихрь и циклон</a>
+    <a href="#limits">5 · Границы</a>
+    <a href="#check">Проверь себя</a>
+    <a href="#sources">Источники</a>
+  </nav>
+
+  <section id="hydro" aria-labelledby="hydro-title">
+    <h2 id="hydro-title">1 · Гидростатика: почему воздух не падает</h2>
+    <p>Слой воздуха толщиной dz держится разностью давлений снизу и сверху. В крупных масштабах вертикальное ускорение мало по сравнению с силой тяжести, поэтому баланс гидростатический:</p>
+    <div class="tex" data-display="1" data-tex="\frac{dp}{dz}=-\rho g,\qquad p=\rho R_d T"></div>
+    <p>Второе равенство — уравнение идеального газа для сухого воздуха, <span class="tex" data-tex="R_d=287{,}05\ \text{Дж}/(\text{кг}\cdot\text{К})"></span>. Подставим плотность и получим экспоненциальный профиль для изотермической атмосферы:</p>
+    <div class="tex" data-display="1" data-tex="\frac{dp}{p}=-\frac{dz}{H},\qquad H=\frac{R_dT}{g},\qquad p(z)=p_0e^{-z/H}"></div>
+    <p>Называют <b>шкалой высот</b>. При <span class="tex" data-tex="T=288\ \text{K}"></span> и <span class="tex" data-tex="g=9{,}80665\ \text{м/с}^2"></span> это <span class="tex" data-tex="H=8430\ \text{м}"></span>; на 5,5 км давление падает примерно до 0,52 от приземного. В реальной атмосфере <span class="tex" data-tex="T"></span> меняется с высотой, поэтому берут среднюю температуру слоя. Отсюда барическая формула:</p>
+    <div class="tex" data-display="1" data-tex="z_2-z_1=\frac{R_d\overline T}{g}\ln\frac{p_1}{p_2}"></div>
+    <p>Для слоя 1000–500 гПа при <span class="tex" data-tex="\overline T=255\ \text{K}"></span> выходит 5,17 км. Геопотенциальная высота <span class="tex" data-tex="Z=\Phi/g_0"></span> — та же величина в «геопотенциальных метрах», которой подписаны изобары на синоптических картах. У земли 1 гПа соответствует примерно 8,5 м: <span class="tex" data-tex="\Delta z\approx1/(\rho g)"></span> при <span class="tex" data-tex="\rho\approx1{,}2\ \text{кг/м}^3"></span>.</p>
+
+    <figure class="figure">
+      <img src="cosmos/atmosphere-feature.webp" width="1280" height="757" alt="Стенд «Атмосфера по данным GFS»: глобус с ветром, изобарами и спиральным циклоном" loading="lazy">
+      <figcaption>Стенд «Атмосфера по данным GFS» (Harness_3D): поля NOAA GFS 16.12.2026 12Z, сроки f000…f024, сетка 1°. Ссылка — в конце страницы.</figcaption>
+    </figure>
+  </section>
+
+  <section id="adiabat" aria-labelledby="adiabat-title">
+    <h2 id="adiabat-title">2 · Адиабата и устойчивость</h2>
+    <p>Поднимающийся сухой элемент воздуха адиабатически расширяется. Из первого начала <span class="tex" data-tex="dq=c_p\,dT-R_dT\,dp/p=0"></span> и гидростатики следует сухоадиабатический градиент:</p>
+    <div class="tex" data-display="1" data-tex="\Gamma_d=-\left(\frac{dT}{dz}\right)_{сух}=\frac{g}{c_p}=9{,}76\ \text{К/км}"></div>
+    <p>При <span class="tex" data-tex="c_p=1005\ \text{Дж}/(\text{кг}\cdot\text{К})"></span>. Удобная переменная — потенциальная температура, она постоянна вдоль сухой адиабаты:</p>
+    <div class="tex" data-display="1" data-tex="\theta=T\left(\frac{p_0}{p}\right)^{R_d/c_p},\qquad R_d/c_p=0{,}2856"></div>
+    <p>Если фактическая температура падает с высотой медленнее <span class="tex" data-tex="\Gamma_d"></span> (как в стандартной атмосфере, около 6,5 К/км), столб устойчив к сухой конвекции. Если быстрее <span class="tex" data-tex="\Gamma_d"></span>, возникает конвекция. Меру устойчивости даёт частота плавучих колебаний:</p>
+    <div class="tex" data-display="1" data-tex="N^2=\frac{g}{\theta}\frac{d\theta}{dz}"></div>
+    <p><span class="tex" data-tex="N^2&gt;0"></span> — устойчиво, элемент колеблется с периодом <span class="tex" data-tex="2\pi/N"></span>; <span class="tex" data-tex="N^2&lt;0"></span> — неустойчиво. С конденсацией появляется влажная адиабата: тепло конденсации уменьшает градиент, и влажная атмосфера может быть устойчивее сухой при той же температуре. На этой странице влажного потенциала нет — это граница сухих формул.</p>
+    <p class="note">Проверка по числам: при <span class="tex" data-tex="g=9{,}81"></span> и <span class="tex" data-tex="c_p=1005"></span> расчёт даёт 0,009761 К/м — почти 1 К на 100 м, как в сноске Ландау к § 4 «Гидродинамики».</p>
+  </section>
+
+  <section id="wind" aria-labelledby="wind-title">
+    <h2 id="wind-title">3 · Вращение Земли: Кориолис и геострофический ветер</h2>
+    <p>На вращающейся планете горизонтальные уравнения движения содержат кориолисовы члены. В приближении постоянной широты (<span class="tex" data-tex="f"></span>-плоскость):</p>
+    <div class="tex" data-display="1" data-tex="\frac{du}{dt}=fv-\frac1\rho\frac{\partial p}{\partial x},\qquad \frac{dv}{dt}=-fu-\frac1\rho\frac{\partial p}{\partial y},\qquad f=2\Omega\sin\varphi"></div>
+    <p><span class="tex" data-tex="\Omega=7{,}292115\cdot10^{-5}\ \text{с}^{-1}"></span>, <span class="tex" data-tex="u"></span> — восточный, <span class="tex" data-tex="v"></span> — северный ветер. На 45° широты <span class="tex" data-tex="f=1{,}031\cdot10^{-4}\ \text{с}^{-1}"></span>. Если пренебречь трением и ускорением, остаётся баланс градиента давления и Кориолиса — <b>геострофический ветер</b>:</p>
+    <div class="tex" data-display="1" data-tex="u_g=-\frac1{\rho f}\frac{\partial p}{\partial y},\qquad v_g=\frac1{\rho f}\frac{\partial p}{\partial x}"></div>
+    <p>В изобарических координатах вместо <span class="tex" data-tex="\nabla p"></span> используют геопотенциал: <span class="tex" data-tex="u_g=-(g/f)\,\partial Z/\partial y"></span>, <span class="tex" data-tex="v_g=(g/f)\,\partial Z/\partial x"></span>. Ветер направлен вдоль изобар: в Северном полушарии низкое давление остаётся слева. Оценка: градиент 4 гПа на 100 км при <span class="tex" data-tex="\rho=1{,}2\ \text{кг/м}^3"></span> и <span class="tex" data-tex="\varphi=45^\circ"></span> даёт <span class="tex" data-tex="|v_g|\approx32\ \text{м/с}"></span>.</p>
+    <p>Насколько этот баланс уместен, говорит число Россби <span class="tex" data-tex="Ro=U/(fL)"></span>. Для синоптического масштаба <span class="tex" data-tex="U=10\ \text{м/с}"></span>, <span class="tex" data-tex="L=1000\ \text{км}"></span>, <span class="tex" data-tex="f=10^{-4}\ \text{с}^{-1}"></span> получаем <span class="tex" data-tex="Ro\approx0{,}1"></span> — геострофия хороша. У экватора <span class="tex" data-tex="f\to0"></span>, а в пограничном слое трение разворачивает ветер к низкому давлению и уменьшает скорость; там нужны более полные уравнения.</p>
+  </section>
+
+  <section id="vorticity" aria-labelledby="vorticity-title">
+    <h2 id="vorticity-title">4 · Вихрь, циклон и спектральная модель</h2>
+    <p>Завихренность — локальное вращение жидкости. В сферических координатах (долгота <span class="tex" data-tex="\lambda"></span>, широта <span class="tex" data-tex="\varphi"></span>, радиус <span class="tex" data-tex="R"></span>) относительная завихренность:</p>
+    <div class="tex" data-display="1" data-tex="\zeta=\frac1{R\cos\varphi}\left(\frac{\partial v}{\partial\lambda}-\frac{\partial(u\cos\varphi)}{\partial\varphi}\right)"></div>
+    <p>Полная (абсолютная) завихренность <span class="tex" data-tex="\zeta+f"></span>. В Северном полушарии циклон — это положительная относительная завихренность; в Южном знак обратный, поэтому на экране стенда знак умножается на знак широты. Вихрь считают конечной разностью по полю ветра: это диагноз поля GFS, а не отдельный прогноз.</p>
+    <p>Для двумерного несжимаемого движения <span class="tex" data-tex="\zeta=\nabla^2\psi"></span> эволюция задаётся уравнением баротропного вихря:</p>
+    <div class="tex" data-display="1" data-tex="\frac{\partial\zeta}{\partial t}+\frac{\partial\psi}{\partial x}\frac{\partial(\zeta+f)}{\partial y}-\frac{\partial\psi}{\partial y}\frac{\partial(\zeta+f)}{\partial x}=0"></div>
+    <p>Оно говорит простое: каждая частица сохраняет свою абсолютную завихренность <span class="tex" data-tex="\zeta+f"></span>. Спектральная реализация в Harness_3D раскладывает поле по вещественным сферическим гармоникам порядка 31 и интегрирует явным RK4 по времени. Бароклиническая версия добавляет вертикаль: 7 изобарических уровней (10, 70, 250, 500, 700, 850, 1000 гПа), температуру, дивергенцию и гидростатику; влажный вариант — ещё влажность. Это не оперативная модель прогноза, а учебный расчёт на данных GFS.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Величина</th><th>Формула / значение</th></tr></thead>
+      <tbody>
+        <tr><td>Шкала высот при 288 K</td><td class="r">8,43 км</td></tr>
+        <tr><td>Сухоадиабатический градиент</td><td class="r">9,76 К/км</td></tr>
+        <tr><td>Показатель <span class="tex" data-tex="R_d/c_p"></span></td><td class="r">0,2856</td></tr>
+        <tr><td>Параметр Кориолиса на 45°</td><td class="r">1,031·10⁻⁴ с⁻¹</td></tr>
+        <tr><td>Геострофический ветер, 4 гПа / 100 км</td><td class="r">32 м/с</td></tr>
+        <tr><td>Число Россби, U=10 м/с, L=1000 км</td><td class="r">0,1</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">5 · Границы</h2>
+    <ul class="plain">
+      <li><b>Это приближения.</b> Гидростатика верна для крупных масштабов; геострофия — для свободной атмосферы в средних широтах; сухая адиабата — без конденсации и фазовых переходов.</li>
+      <li><b>GFS — прогноз, не наблюдение.</b> Стенд показывает цикл 16.12.2026 12Z, 24 часа, сетка 1°; поля GFS и береговая линия загружаются из репозитория. Числа на карте — интерполяция конечных разностей и диагностика, а не измерение погоды.</li>
+      <li><b>Не модель климата и не модель прогноза.</b> Нет радиации, пограничного слоя, осадков, фазовых переходов, химии. Влажная бароклиническая ветка использует влажность, но не заменяет общую циркуляцию.</li>
+      <li><b>Вихрь зависит от сетки.</b> Конечные разности по 1°-полю и сглаживание — приближение; при малых масштабах погрешность растёт. Для сравнения нужны длительные ряды и проверка по наблюдениям.</li>
+    </ul>
+    <p>Полная модель должна включать полные уравнения Эйлера с переменной площадью, радиационный перенос, тепловой баланс, облака и диссипацию. Сейчас на стенде «Атмосфера GFS» показан один диагностический срез этой программы.</p>
+  </section>
+
+  <section id="check" aria-labelledby="check-title">
+    <h2 id="check-title">Проверь себя</h2>
+    <details class="quiz">
+      <summary>Почему 500 гПа лежит около 5,5 км, а не 8,4 км?</summary>
+      <p><b>Ответ.</b> 8,4 км — это высотная шкала, то есть расстояние, на котором давление падает в <span class="tex" data-tex="e"></span> раз, а не высота половинного давления. По барической формуле <span class="tex" data-tex="z_2-z_1=(R_d\overline T/g)\ln(p_1/p_2)"></span>: при 255 K логарифм 2 даёт 5,17 км; тёплый слой даёт больше, холодный — меньше.</p>
+    </details>
+    <details class="quiz">
+      <summary>Почему у поверхности ветер не строго геострофический?</summary>
+      <p><b>Ответ.</b> Гидростатический баланс сил с градиентом давления и Кориолисом получают, отбрасывая трение и ускорение. В пограничном слое трение ослабляет ветер и поворачивает его к низкому давлению. Чем ближе к земле, тем больше отклонение.</p>
+    </details>
+    <details class="quiz">
+      <summary>Что значит отрицательная относительная завихренность в Северном полушарии?</summary>
+      <p><b>Ответ.</b> <span class="tex" data-tex="\zeta&lt;0"></span> здесь антициклоническое, по часовой стрелке вращение. Циклоническим считают <span class="tex" data-tex="\zeta\cdot\operatorname{sign}\varphi&gt;0"></span>, поэтому в Южном полушарии всё зеркально.</p>
+    </details>
+  </section>
+
+  <footer class="footer" id="sources">
+    <h2>Источники и продолжение</h2>
+    <p class="src">Опорные уравнения: Ландау, Лифшиц, «Гидродинамика», § 4 о сухоадиабатическом градиенте; стандартные соотношения гидростатики, геострофии и завихренности атмосферы. Данные GFS: NOAA GFS 16.12.2026 12Z, поля из <code>docs/atmosphere-data/</code>. Модели Harness_3D: <code>crates/math_physics/src/atmosphere/</code> (<code>barotropic.rs</code>, <code>baroclinic.rs</code>, <code>flow.rs</code>, <code>spectral.rs</code>).</p>
+    <p class="src">Живой стенд: <a href="https://yunusovt983-art.github.io/3d_harness/atmosphere.html">Атмосфера по данным GFS</a>. Карта уравнений: <a href="https://yunusovt983-art.github.io/3d_harness/math.html">Уравнения математической физики Harness 3D</a>. Страница про ядерные двигатели: <a href="nuclear-rocket.html">математическая физика РД-0410</a>.</p>
+    <p class="src">Автор — Harness 3D. Срез 19.12.2026. Учебный разбор, а не оперативный прогноз.</p>
+  </footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+(function () {
+  if (!window.katex) return;
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    try {
+      window.katex.render(el.dataset.tex, el, {
+        displayMode: el.dataset.display === '1',
+        throwOnError: false,
+        strict: false
+      });
+    } catch (err) {
+      el.textContent = el.dataset.tex;
+    }
+  });
+})();
+</script>
+</body>
+</html>
