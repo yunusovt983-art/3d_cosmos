@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "release": "1.0.0",
+  "models": [
+    {
+      "id": "galaxy", "model_version": "1.0.0", "abi": 1,
+      "title": "Галактика · рукава и движение Солнца",
+      "kernel": "galaxy", "adapter": "galaxy_web",
+      "desktop": "Астрофизика → Спиральные рукава",
+      "page": "galaxy.html", "assets": ["galaxy.js","galaxy-core.js"],
+      "scenario": "Радиус 8 кпк, эпоха +10 млн лет",
+      "input": {"radius_kpc": 8, "time_myr": 10},
+      "reference": [
+        {"key":"phase","unit":"рад","value":2.175540218455186,"atol":1e-12},
+        {"key":"sun_x","unit":"кпк","value":-7.64494923970832,"atol":1e-10},
+        {"key":"sun_vy","unit":"кпк/млн лет","value":0.2408275890011205,"atol":1e-11}
+      ]
+    },
+    {
+      "id": "magnetosphere", "model_version": "1.0.0", "abi": 0,
+      "title": "Магнитосфера · солнечный ветер",
+      "kernel":"magnetosphere", "adapter":"magnetosphere_web",
+      "desktop":"Эталон в каталоге · 3D только на сайте",
+      "page":"magnetosphere.html","assets":["magnetosphere.js","magnetosphere-core.js","magnetosphere-data/snapshot.json"],
+      "scenario":"Спокойный ветер · 5 см⁻³, 400 км/с, Bz = 0",
+      "input":{"density_cm3":5,"speed_kms":400,"bt_nt":5,"by_nt":5,"bz_nt":0,"temperature_k":100000},
+      "reference":[
+        {"key":"pressure","unit":"нПа","value":1.33808,"atol":1e-10},
+        {"key":"standoff","unit":"R⊕","value":10.895567869889632,"atol":1e-9},
+        {"key":"kp","unit":"Kp","value":1.359989309634087,"atol":1e-9}
+      ]
+    },
+    {
+      "id":"electrothermal","model_version":"1.0.0","abi":1,
+      "title":"Поле и нагрев конденсатора",
+      "kernel":"electrostatics::poisson::capacitor_heat","adapter":"electrothermal_web",
+      "desktop":"Электродинамика → Электростатика → Поле и нагрев",
+      "page":"index.html#electrothermal","assets":["electrothermal.js","electrothermal-worker.js","electrothermal-core.js"],
+      "scenario":"Вставка · 20 × 12 × 8, 12 кВ, 60 с, охлаждение",
+      "input":{"material":2,"grid":1,"volts":12000,"seconds":60,"cooling":true},
+      "reference":[
+        {"key":"capacitance","unit":"пФ","value":0.23847852265432234,"atol":1e-9},
+        {"key":"power","unit":"Вт","value":38.78493201223059,"atol":1e-7},
+        {"key":"stored","unit":"Дж","value":1762.8359771244882,"atol":1e-6}
+      ]
+    },
+    {
+      "id":"mhd","model_version":"1.0.0","abi":1,
+      "title":"Плазма · пространственная МГД дуги",
+      "kernel":"electrostatics::mhd::coupled","adapter":"mhd_web",
+      "desktop":"Электродинамика → Электростатика → МГД дуги",
+      "page":"index.html#mhd","assets":["mhd.js","mhd-worker.js","mhd-core.js","mhd-archive.csv"],
+      "scenario":"Full · 50 нс, 241 отсчёт, кадр 13 из 0…24",
+      "input":{"mode":0,"dt_ns":50,"frame":13},
+      "reference":[
+        {"key":"ignition","unit":"мкс","value":2.05,"atol":1e-12},
+        {"key":"current","unit":"А","value":3.6043747641011383,"atol":1e-7},
+        {"key":"center_y","unit":"мкм","value":-5.433281011771932,"atol":1e-6}
+      ]
+    }
+  ]
+}
