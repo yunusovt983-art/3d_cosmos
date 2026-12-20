@@ -1,61 +1,407 @@
 {
-  "schema_version": 1,
-  "release": "1.0.0",
+  "schema_version": 2,
+  "release": "1.1.0",
   "models": [
     {
-      "id": "galaxy", "model_version": "1.0.0", "abi": 1,
+      "id": "galaxy",
+      "model_version": "1.0.0",
+      "abi": 1,
       "title": "Галактика · рукава и движение Солнца",
-      "kernel": "galaxy", "adapter": "galaxy_web",
+      "kernel": "galaxy",
+      "adapter": "galaxy_web",
       "desktop": "Астрофизика → Спиральные рукава",
-      "page": "galaxy.html", "assets": ["galaxy.js","galaxy-core.js"],
+      "page": "galaxy.html",
+      "assets": [
+        "galaxy.js",
+        "galaxy-core.js"
+      ],
       "scenario": "Радиус 8 кпк, эпоха +10 млн лет",
-      "input": {"radius_kpc": 8, "time_myr": 10},
+      "input": {
+        "radius_kpc": 8,
+        "time_myr": 10
+      },
       "reference": [
-        {"key":"phase","unit":"рад","value":2.175540218455186,"atol":1e-12},
-        {"key":"sun_x","unit":"кпк","value":-7.64494923970832,"atol":1e-10},
-        {"key":"sun_vy","unit":"кпк/млн лет","value":0.2408275890011205,"atol":1e-11}
-      ]
+        {
+          "key": "phase",
+          "unit": "рад",
+          "value": 2.175540218455186,
+          "atol": 1e-12
+        },
+        {
+          "key": "sun_x",
+          "unit": "кпк",
+          "value": -7.64494923970832,
+          "atol": 1e-10
+        },
+        {
+          "key": "sun_vy",
+          "unit": "кпк/млн лет",
+          "value": 0.2408275890011205,
+          "atol": 1e-11
+        }
+      ],
+      "scenario_id": "reference"
     },
     {
-      "id": "magnetosphere", "model_version": "1.0.0", "abi": 0,
+      "id": "magnetosphere",
+      "model_version": "1.0.0",
+      "abi": 0,
       "title": "Магнитосфера · солнечный ветер",
-      "kernel":"magnetosphere", "adapter":"magnetosphere_web",
-      "desktop":"Эталон в каталоге · 3D только на сайте",
-      "page":"magnetosphere.html","assets":["magnetosphere.js","magnetosphere-core.js","magnetosphere-data/snapshot.json"],
-      "scenario":"Спокойный ветер · 5 см⁻³, 400 км/с, Bz = 0",
-      "input":{"density_cm3":5,"speed_kms":400,"bt_nt":5,"by_nt":5,"bz_nt":0,"temperature_k":100000},
-      "reference":[
-        {"key":"pressure","unit":"нПа","value":1.33808,"atol":1e-10},
-        {"key":"standoff","unit":"R⊕","value":10.895567869889632,"atol":1e-9},
-        {"key":"kp","unit":"Kp","value":1.359989309634087,"atol":1e-9}
+      "kernel": "magnetosphere",
+      "adapter": "magnetosphere_web",
+      "desktop": "Эталон в каталоге · 3D только на сайте",
+      "page": "magnetosphere.html",
+      "assets": [
+        "magnetosphere.js",
+        "magnetosphere-core.js",
+        "magnetosphere-data/snapshot.json"
+      ],
+      "scenario": "Спокойный ветер · 5 см⁻³, 400 км/с, Bz = 0",
+      "input": {
+        "density_cm3": 5,
+        "speed_kms": 400,
+        "bt_nt": 5,
+        "by_nt": 5,
+        "bz_nt": 0,
+        "temperature_k": 100000
+      },
+      "reference": [
+        {
+          "key": "pressure",
+          "unit": "нПа",
+          "value": 1.33808,
+          "atol": 1e-10
+        },
+        {
+          "key": "standoff",
+          "unit": "R⊕",
+          "value": 10.895567869889632,
+          "atol": 1e-09
+        },
+        {
+          "key": "kp",
+          "unit": "Kp",
+          "value": 1.359989309634087,
+          "atol": 1e-09
+        }
+      ],
+      "scenario_id": "reference"
+    },
+    {
+      "id": "electrothermal",
+      "model_version": "1.0.0",
+      "abi": 1,
+      "title": "Поле и нагрев конденсатора",
+      "kernel": "electrostatics::poisson::capacitor_heat",
+      "adapter": "electrothermal_web",
+      "desktop": "Электродинамика → Электростатика → Поле и нагрев",
+      "page": "index.html#electrothermal",
+      "assets": [
+        "electrothermal.js",
+        "electrothermal-worker.js",
+        "electrothermal-core.js"
+      ],
+      "scenario": "Вставка · 20 × 12 × 8, 12 кВ, 60 с, охлаждение",
+      "input": {
+        "material": 2,
+        "grid": 1,
+        "volts": 12000,
+        "seconds": 60,
+        "cooling": true
+      },
+      "reference": [
+        {
+          "key": "capacitance",
+          "unit": "пФ",
+          "value": 0.23847852265432234,
+          "atol": 1e-09
+        },
+        {
+          "key": "power",
+          "unit": "Вт",
+          "value": 38.78493201223059,
+          "atol": 1e-07
+        },
+        {
+          "key": "stored",
+          "unit": "Дж",
+          "value": 1762.8359771244882,
+          "atol": 1e-06
+        }
+      ],
+      "scenario_id": "reference"
+    },
+    {
+      "id": "mhd",
+      "model_version": "1.0.0",
+      "abi": 1,
+      "title": "Плазма · пространственная МГД дуги",
+      "kernel": "electrostatics::mhd::coupled",
+      "adapter": "mhd_web",
+      "desktop": "Электродинамика → Электростатика → МГД дуги",
+      "page": "index.html#mhd",
+      "assets": [
+        "mhd.js",
+        "mhd-worker.js",
+        "mhd-core.js",
+        "mhd-archive.csv"
+      ],
+      "scenario": "Full · 50 нс, 241 отсчёт, кадр 13 из 0…24",
+      "input": {
+        "mode": 0,
+        "dt_ns": 50,
+        "frame": 13
+      },
+      "reference": [
+        {
+          "key": "ignition",
+          "unit": "мкс",
+          "value": 2.05,
+          "atol": 1e-12
+        },
+        {
+          "key": "current",
+          "unit": "А",
+          "value": 3.6043747641011383,
+          "atol": 1e-07
+        },
+        {
+          "key": "center_y",
+          "unit": "мкм",
+          "value": -5.433281011771932,
+          "atol": 1e-06
+        }
+      ],
+      "scenario_id": "reference"
+    },
+    {
+      "id": "blackhole",
+      "scenario_id": "solar",
+      "model_version": "1.0.0",
+      "abi": 1,
+      "title": "Чёрная дыра · радиусы",
+      "kernel": "blackhole",
+      "adapter": "blackhole_web",
+      "desktop": "Физика → Каталог моделей",
+      "page": "astrophysics.html#blackhole-lab",
+      "assets": [
+        "blackhole-core.js",
+        "blackhole-lab.js"
+      ],
+      "scenario": "1 M☉ · χ = 1",
+      "input": {
+        "mass_kg": 1.98847e+30,
+        "spin_m": 1476.6696910334392
+      },
+      "reference": [
+        {
+          "key": "schwarzschild",
+          "unit": "м",
+          "value": 2953.3393820668784,
+          "atol": 2.9533393820668785e-09
+        },
+        {
+          "key": "photon",
+          "unit": "м",
+          "value": 4430.009073100317,
+          "atol": 2.9533393820668785e-09
+        },
+        {
+          "key": "isco",
+          "unit": "м",
+          "value": 8860.018146200635,
+          "atol": 2.9533393820668785e-09
+        },
+        {
+          "key": "kerr",
+          "unit": "м",
+          "value": 1476.6696910334392,
+          "atol": 2.9533393820668785e-09
+        }
       ]
     },
     {
-      "id":"electrothermal","model_version":"1.0.0","abi":1,
-      "title":"Поле и нагрев конденсатора",
-      "kernel":"electrostatics::poisson::capacitor_heat","adapter":"electrothermal_web",
-      "desktop":"Электродинамика → Электростатика → Поле и нагрев",
-      "page":"index.html#electrothermal","assets":["electrothermal.js","electrothermal-worker.js","electrothermal-core.js"],
-      "scenario":"Вставка · 20 × 12 × 8, 12 кВ, 60 с, охлаждение",
-      "input":{"material":2,"grid":1,"volts":12000,"seconds":60,"cooling":true},
-      "reference":[
-        {"key":"capacitance","unit":"пФ","value":0.23847852265432234,"atol":1e-9},
-        {"key":"power","unit":"Вт","value":38.78493201223059,"atol":1e-7},
-        {"key":"stored","unit":"Дж","value":1762.8359771244882,"atol":1e-6}
+      "id": "blackhole",
+      "scenario_id": "sgr",
+      "model_version": "1.0.0",
+      "abi": 1,
+      "title": "Чёрная дыра · радиусы",
+      "kernel": "blackhole",
+      "adapter": "blackhole_web",
+      "desktop": "Физика → Каталог моделей",
+      "page": "astrophysics.html#blackhole-lab",
+      "assets": [
+        "blackhole-core.js",
+        "blackhole-lab.js"
+      ],
+      "scenario": "Sgr A* · 4,297 млн M☉ · пример χ = 0,8",
+      "input": {
+        "mass_kg": 8.54445559e+36,
+        "spin_m": 5076199729.896551
+      },
+      "reference": [
+        {
+          "key": "schwarzschild",
+          "unit": "м",
+          "value": 12690499324.741377,
+          "atol": 0.012690499324741377
+        },
+        {
+          "key": "photon",
+          "unit": "м",
+          "value": 19035748987.112064,
+          "atol": 0.012690499324741377
+        },
+        {
+          "key": "isco",
+          "unit": "м",
+          "value": 38071497974.22413,
+          "atol": 0.012690499324741377
+        },
+        {
+          "key": "kerr",
+          "unit": "м",
+          "value": 10152399459.793102,
+          "atol": 0.012690499324741377
+        }
       ]
     },
     {
-      "id":"mhd","model_version":"1.0.0","abi":1,
-      "title":"Плазма · пространственная МГД дуги",
-      "kernel":"electrostatics::mhd::coupled","adapter":"mhd_web",
-      "desktop":"Электродинамика → Электростатика → МГД дуги",
-      "page":"index.html#mhd","assets":["mhd.js","mhd-worker.js","mhd-core.js","mhd-archive.csv"],
-      "scenario":"Full · 50 нс, 241 отсчёт, кадр 13 из 0…24",
-      "input":{"mode":0,"dt_ns":50,"frame":13},
-      "reference":[
-        {"key":"ignition","unit":"мкс","value":2.05,"atol":1e-12},
-        {"key":"current","unit":"А","value":3.6043747641011383,"atol":1e-7},
-        {"key":"center_y","unit":"мкм","value":-5.433281011771932,"atol":1e-6}
+      "id": "stellar",
+      "scenario_id": "uniform",
+      "model_version": "1.0.0",
+      "abi": 1,
+      "title": "Звезда · поле и вещество",
+      "kernel": "astro::stellar_profile",
+      "adapter": "blackhole_web",
+      "desktop": "Физика → Каталог моделей",
+      "page": "astrophysics.html#stars",
+      "assets": [
+        "blackhole-core.js",
+        "blackhole-lab.js"
+      ],
+      "scenario": "Однородная сфера, политропа и пробы плазмы",
+      "input": {
+        "stellar_profile": "uniform-v1"
+      },
+      "reference": [
+        {
+          "key": "luminosity",
+          "unit": "Вт",
+          "value": 3.827990903152591e+26,
+          "atol": 1000000000000000.0
+        },
+        {
+          "key": "pressure",
+          "unit": "Па",
+          "value": 134126210218602.72,
+          "atol": 1000.0
+        },
+        {
+          "key": "lane_emden",
+          "unit": "1",
+          "value": 3.141592653589793,
+          "atol": 1e-09
+        },
+        {
+          "key": "alfven",
+          "unit": "м/с",
+          "value": 892062.057833577,
+          "atol": 1e-05
+        },
+        {
+          "key": "beta",
+          "unit": "1",
+          "value": 2.51327412424,
+          "atol": 1e-10
+        },
+        {
+          "key": "potential_Bx",
+          "unit": "Тл",
+          "value": 1,
+          "atol": 1e-12
+        },
+        {
+          "key": "induction_By",
+          "unit": "Тл",
+          "value": 0.2763150408693134,
+          "atol": 1e-11
+        },
+        {
+          "key": "parker_Bφ",
+          "unit": "Тл",
+          "value": -1.0714947488887501e-09,
+          "atol": 1e-19
+        },
+        {
+          "key": "radiative",
+          "unit": "К/м",
+          "value": -0.005036416114844211,
+          "atol": 1e-12
+        }
+      ]
+    },
+    {
+      "id": "geometry",
+      "scenario_id": "orbit",
+      "model_version": "1.0.0",
+      "abi": 1,
+      "title": "Метрики · геодезическая",
+      "kernel": "astro::geometry_profile",
+      "adapter": "blackhole_web",
+      "desktop": "Физика → Каталог моделей",
+      "page": "astrophysics.html#blackhole-lab",
+      "assets": [
+        "blackhole-core.js",
+        "blackhole-lab.js"
+      ],
+      "scenario": "Пять метрик и виток Шварцшильда · k = 1, r = 20…60",
+      "input": {
+        "geometry_profile": "orbit-v1"
+      },
+      "reference": [
+        {
+          "key": "sphere_R",
+          "unit": "k⁻²",
+          "value": 0.5,
+          "atol": 1e-12
+        },
+        {
+          "key": "rotating_R",
+          "unit": "k⁻²",
+          "value": 0,
+          "atol": 1e-12
+        },
+        {
+          "key": "schwarzschild_K",
+          "unit": "k⁻⁴",
+          "value": 4.8e-05,
+          "atol": 1e-14
+        },
+        {
+          "key": "kerr_K",
+          "unit": "k⁻⁴",
+          "value": 4.8e-05,
+          "atol": 1e-14
+        },
+        {
+          "key": "charged_K",
+          "unit": "k⁻⁴",
+          "value": 4.5635e-05,
+          "atol": 1e-14
+        },
+        {
+          "key": "precession",
+          "unit": "рад",
+          "value": 0.7439183210986551,
+          "atol": 1e-08
+        },
+        {
+          "key": "period",
+          "unit": "k/c",
+          "value": 1728.5632224908043,
+          "atol": 1e-05
+        }
       ]
     }
   ]

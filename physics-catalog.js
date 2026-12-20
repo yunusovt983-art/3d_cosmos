@@ -4,7 +4,7 @@ function add(parent,tag,text=''){
   node.textContent=text;parent.append(node);return node;
 }
 function card(model){
-  const element=add(main,'article');element.id=model.id;
+  const element=add(main,'article');element.id=model.id+"-"+model.scenario_id;
   const header=add(element,'header');
   add(header,'small','v'+model.model_version+' / ABI '+model.abi);
   const state=add(header,'output','Эталон');
@@ -18,7 +18,9 @@ function card(model){
     return add(tr,'td','—');
   });
   const footer=add(element,'footer'),button=add(footer,'button','Проверить');
-  add(footer,'a','Открыть стенд ↗').href=model.page;
+  const url=new URL(model.page,location.href);
+  if(model.id==='blackhole'||model.id==='geometry')url.searchParams.set('case',model.scenario_id);
+  add(footer,'a','Открыть стенд ↗').href=url;
   let task=null,token=0,timer;
   function end(status,text){
     token++;clearTimeout(timer);task?.terminate();task=null;
@@ -30,7 +32,7 @@ function card(model){
     for(const cell of cells)cell.textContent='—';
     state.textContent='Расчёт…';element.dataset.state='running';button.textContent='Отменить';
     try{
-      task=new Worker('./physics-check.js',{type:'module'});
+      task=new Worker('./physics-check.js?v=1.1.0',{type:'module'});
       task.onmessage=({data})=>{
         if(request!==token || data.request!==request)return;
         if(!data.values)return end('error','Ошибка расчёта');
@@ -46,8 +48,20 @@ function card(model){
   };
 }
 try{
-  const catalog=await (await fetch('./physics-catalog.json')).json();
-  if(catalog.schema_version!==1)throw Error('schema');
-  info.textContent='Версия '+catalog.release+' · '+catalog.models.length+' модели · контрольные расчёты Rust / WebAssembly';
+  const load=async file=>(await fetch(file+'?v=1.1.0')).json();
+  const [catalog,profile]=await Promise.all([load('physics-catalog.json'),load('physics-profile.json')]);
+  if(catalog.schema_version!==2||catalog.release!=='1.1.0')throw Error('schema');
+  const required=new Set(Object.entries(profile).flatMap(([id,p])=>p.required.map(k=>id+'-'+k)));
+  for(const m of catalog.models){
+    const p=profile[m.id];
+    if(!required.delete(m.id+'-'+m.scenario_id)||p.abi!==m.abi||p.version!==m.model_version||
+       p.inputs.length!==Object.keys(m.input).length||!p.inputs.every(k=>Object.hasOwn(m.input,k))||
+       p.adapter!==m.adapter||p.kernel!==m.kernel||p.fields.length!==m.reference.length||
+       !m.reference.every((r,i)=>p.fields[i][0]===r.key&&p.fields[i][1]===r.unit&&
+          Number.isFinite(r.value)&&Number.isFinite(r.atol)&&r.atol>0)||
+       !/^[a-z0-9-]+\.html(#[a-z0-9-]+)?$/.test(m.page))throw Error('profile');
+  }
+  if(required.size)throw Error('missing');
+  info.textContent='Версия '+catalog.release+' · моделей '+Object.keys(profile).length+' · сценариев '+catalog.models.length+' · Rust / WebAssembly';
   for(const m of catalog.models)card(m);
 }catch{info.textContent='Каталог недоступен или имеет несовместимую версию.'}

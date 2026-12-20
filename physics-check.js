@@ -1,5 +1,14 @@
 // Map the catalog's named inputs to the original WebAssembly ABIs.
+async function astro(method,...args){
+  const api=await import('./blackhole-core.js');
+  const [status,...values]=api[method](...args);
+  if(status!==0)throw Error('domain');
+  return values;
+}
 const adapters={
+  blackhole: p=>astro('radii',p.mass_kg,p.spin_m),
+  stellar: p=>p.stellar_profile==='uniform-v1'&&astro('stellar'),
+  geometry: p=>p.geometry_profile==='orbit-v1'&&astro('geometry'),
   async galaxy(p){
     const api=await import('./galaxy-core.js');
     const sun=api.sun_v1(p.time_myr);

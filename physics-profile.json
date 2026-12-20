@@ -1,0 +1,242 @@
+{
+  "galaxy": {
+    "adapter": "galaxy_web",
+    "kernel": "galaxy",
+    "abi": 1,
+    "version": "1.0.0",
+    "fields": [
+      [
+        "phase",
+        "рад"
+      ],
+      [
+        "sun_x",
+        "кпк"
+      ],
+      [
+        "sun_vy",
+        "кпк/млн лет"
+      ]
+    ],
+    "required": [
+      "reference"
+    ],
+    "inputs": [
+      "radius_kpc",
+      "time_myr"
+    ]
+  },
+  "magnetosphere": {
+    "adapter": "magnetosphere_web",
+    "kernel": "magnetosphere",
+    "abi": 0,
+    "version": "1.0.0",
+    "fields": [
+      [
+        "pressure",
+        "нПа"
+      ],
+      [
+        "standoff",
+        "R⊕"
+      ],
+      [
+        "kp",
+        "Kp"
+      ]
+    ],
+    "required": [
+      "reference"
+    ],
+    "inputs": [
+      "bt_nt",
+      "by_nt",
+      "bz_nt",
+      "density_cm3",
+      "speed_kms",
+      "temperature_k"
+    ]
+  },
+  "electrothermal": {
+    "adapter": "electrothermal_web",
+    "kernel": "electrostatics::poisson::capacitor_heat",
+    "abi": 1,
+    "version": "1.0.0",
+    "fields": [
+      [
+        "capacitance",
+        "пФ"
+      ],
+      [
+        "power",
+        "Вт"
+      ],
+      [
+        "stored",
+        "Дж"
+      ]
+    ],
+    "required": [
+      "reference"
+    ],
+    "inputs": [
+      "cooling",
+      "grid",
+      "material",
+      "seconds",
+      "volts"
+    ]
+  },
+  "mhd": {
+    "adapter": "mhd_web",
+    "kernel": "electrostatics::mhd::coupled",
+    "abi": 1,
+    "version": "1.0.0",
+    "fields": [
+      [
+        "ignition",
+        "мкс"
+      ],
+      [
+        "current",
+        "А"
+      ],
+      [
+        "center_y",
+        "мкм"
+      ]
+    ],
+    "required": [
+      "reference"
+    ],
+    "inputs": [
+      "dt_ns",
+      "frame",
+      "mode"
+    ]
+  },
+  "blackhole": {
+    "adapter": "blackhole_web",
+    "kernel": "blackhole",
+    "abi": 1,
+    "version": "1.0.0",
+    "fields": [
+      [
+        "schwarzschild",
+        "м"
+      ],
+      [
+        "photon",
+        "м"
+      ],
+      [
+        "isco",
+        "м"
+      ],
+      [
+        "kerr",
+        "м"
+      ]
+    ],
+    "required": [
+      "solar",
+      "sgr"
+    ],
+    "inputs": [
+      "mass_kg",
+      "spin_m"
+    ]
+  },
+  "stellar": {
+    "adapter": "blackhole_web",
+    "kernel": "astro::stellar_profile",
+    "abi": 1,
+    "version": "1.0.0",
+    "fields": [
+      [
+        "luminosity",
+        "Вт"
+      ],
+      [
+        "pressure",
+        "Па"
+      ],
+      [
+        "lane_emden",
+        "1"
+      ],
+      [
+        "alfven",
+        "м/с"
+      ],
+      [
+        "beta",
+        "1"
+      ],
+      [
+        "potential_Bx",
+        "Тл"
+      ],
+      [
+        "induction_By",
+        "Тл"
+      ],
+      [
+        "parker_Bφ",
+        "Тл"
+      ],
+      [
+        "radiative",
+        "К/м"
+      ]
+    ],
+    "required": [
+      "uniform"
+    ],
+    "inputs": [
+      "stellar_profile"
+    ]
+  },
+  "geometry": {
+    "adapter": "blackhole_web",
+    "kernel": "astro::geometry_profile",
+    "abi": 1,
+    "version": "1.0.0",
+    "fields": [
+      [
+        "sphere_R",
+        "k⁻²"
+      ],
+      [
+        "rotating_R",
+        "k⁻²"
+      ],
+      [
+        "schwarzschild_K",
+        "k⁻⁴"
+      ],
+      [
+        "kerr_K",
+        "k⁻⁴"
+      ],
+      [
+        "charged_K",
+        "k⁻⁴"
+      ],
+      [
+        "precession",
+        "рад"
+      ],
+      [
+        "period",
+        "k/c"
+      ]
+    ],
+    "required": [
+      "orbit"
+    ],
+    "inputs": [
+      "geometry_profile"
+    ]
+  }
+}

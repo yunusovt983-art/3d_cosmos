@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Каталог физических моделей · Harness 3D</title>
-  <meta name="description" content="Запустите четыре модели в браузере и сравните расчёты WebAssembly с эталонами для Галактики, магнитосферы, нагрева конденсатора и плазмы дуги.">
+  <meta name="description" content="Сравните расчёты WebAssembly с эталонами для чёрных дыр, звёзд, орбит, Галактики, магнитосферы, конденсатора и плазмы дуги.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://yunusovt983-art.github.io/3d_cosmos/physics-catalog.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Harness 3D">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Каталог физических моделей · Harness 3D">
-  <meta property="og:description" content="Запустите четыре модели в браузере и сравните расчёты WebAssembly с эталонами для Галактики, магнитосферы, нагрева конденсатора и плазмы дуги.">
+  <meta property="og:description" content="Сравните расчёты WebAssembly с эталонами для чёрных дыр, звёзд, орбит, Галактики, магнитосферы, конденсатора и плазмы дуги.">
   <meta property="og:url" content="https://yunusovt983-art.github.io/3d_cosmos/physics-catalog.html">
   <meta property="og:image" content="https://yunusovt983-art.github.io/3d_cosmos/cosmos/og.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="Космос, который считается — 3D-атлас Harness 3D.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Каталог физических моделей · Harness 3D">
-  <meta name="twitter:description" content="Запустите четыре модели в браузере и сравните расчёты WebAssembly с эталонами для Галактики, магнитосферы, нагрева конденсатора и плазмы дуги.">
+  <meta name="twitter:description" content="Сравните расчёты WebAssembly с эталонами для чёрных дыр, звёзд, орбит, Галактики, магнитосферы, конденсатора и плазмы дуги.">
   <meta name="twitter:image" content="https://yunusovt983-art.github.io/3d_cosmos/cosmos/og.jpg">
   <meta name="twitter:image:alt" content="Космос, который считается — 3D-атлас Harness 3D.">
 <script type="application/ld+json">
@@ -54,7 +54,7 @@
       "@id": "https://yunusovt983-art.github.io/3d_cosmos/physics-catalog.html#page",
       "url": "https://yunusovt983-art.github.io/3d_cosmos/physics-catalog.html",
       "name": "Каталог физических моделей · Harness 3D",
-      "description": "Запустите четыре модели в браузере и сравните расчёты WebAssembly с эталонами для Галактики, магнитосферы, нагрева конденсатора и плазмы дуги.",
+      "description": "Сравните расчёты WebAssembly с эталонами для чёрных дыр, звёзд, орбит, Галактики, магнитосферы, конденсатора и плазмы дуги.",
       "inLanguage": "ru",
       "isPartOf": {
         "@id": "https://yunusovt983-art.github.io/3d_cosmos/#website"
@@ -67,12 +67,12 @@
       "@type": "WebApplication",
       "@id": "https://yunusovt983-art.github.io/3d_cosmos/physics-catalog.html#app",
       "name": "Каталог физических моделей",
-      "description": "Запустите четыре модели в браузере и сравните расчёты WebAssembly с эталонами для Галактики, магнитосферы, нагрева конденсатора и плазмы дуги.",
+      "description": "Сравните расчёты WebAssembly с эталонами для чёрных дыр, звёзд, орбит, Галактики, магнитосферы, конденсатора и плазмы дуги.",
       "url": "https://yunusovt983-art.github.io/3d_cosmos/physics-catalog.html",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Web",
       "isAccessibleForFree": true,
-      "softwareVersion": "1.0.0"
+      "softwareVersion": "1.1.0"
     },
     {
       "@type": "BreadcrumbList",
@@ -110,14 +110,15 @@ th{text-align:left;font-weight:400}td{text-align:right}td:first-child{text-align
 button{color:#051d23;background:#7ce6ce;border-radius:10px;padding:10px 15px;cursor:pointer;font:inherit;border:0}
 header,footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 footer{margin-top:20px}output{font-size:14px}[data-state=error] output{color:#ffb285}
-@media(max-width:540px){article{padding:14px}table{font-size:12px}}
+@media(max-width:540px){article{padding:14px}table{font-size:11px;width:100%;table-layout:fixed}td{overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
 <a href="index.html">← Атлас космоса</a> · <small>HARNESS 3D / MATH_PHYSICS</small>
 <h1>Каталог физических моделей</h1>
 <p id="info">Получение списка моделей…</p>
-<main></main>
-<script type="module" src="physics-catalog.js"></script>
+<a href="astrophysics.html#blackhole-lab">Радиусы чёрной дыры · открыть лабораторию →</a>
+<main style="margin-top:24px"></main>
+<script type="module" src="physics-catalog.js?v=1.1.0"></script>
 </body>
 </html>
