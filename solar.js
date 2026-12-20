@@ -1,5 +1,5 @@
 // Solar System viewer for the Harness 3D overview.
-// Physics core (pure functions): Newtonian N-body with Yoshida-6 composition
+// Default: math_physics::orbit via Worker. Legacy: nine JS centres
 // started from anchors.bin, Kepler's equation for satellites, osculating
 // ellipses with both foci. Rendering shell: three.js shaders.
 import * as THREE from 'three';
@@ -167,8 +167,7 @@ function conicAt(c, M) {
 }
 // Satellite relative to its planet: conic from the nearest anchor, mean motion from JPL mean period.
 const moonCache = new Map();
-function moonRel(m, t) {
-  const year = Math.max(-YEARS, Math.min(YEARS, Math.round(t / YEAR)));
+function moonRel(m, t, year = Math.max(-YEARS, Math.min(YEARS, Math.round(t / YEAR)))) {
   const key = year * 32 + m.body;
   let c = moonCache.get(key);
   if (!c) {
@@ -548,7 +547,10 @@ const planets = PLANET.map((name, i) => {
 });
 
 const moonTex = tex('solar-data/moon.jpg');
-const moons = MOONS.map(m => {
+// Only the legacy archive omits the twelve additional Saturn satellites.
+const extras = 'Янус Эпиметей Мимас Тефия Диона Прометей Пандора Гиперион Япет Феба Гелена Калипсо'.split(' ')
+  .map((name,i)=>({name,parent:5,index37:19+i,radius:100,color:0xccc3b6}));
+const moons = MOONS.map(m=>({...m,index37:m.body+(m.body>=19?12:0)})).concat(extras).map(m => {
   const uniforms = {
     uCam: CAM, uTex: {value: moonTex}, uUseTex: {value: m.body === 9}, uColor: {value: new THREE.Color(m.color).convertSRGBToLinear()},
     uAtmo: {value: new THREE.Vector3()}, uRings: {value: false}, uCenter: {value: new THREE.Vector3()}, uPole: {value: new THREE.Vector3(0, 1, 0)}, uR: {value: 1},
@@ -627,7 +629,8 @@ function stateAt(t) {
 const tmp = new THREE.Vector3();
 const live = {pos: [], conic: []};
 function update(t) {
-  const s = stateAt(t);
+  const s = snapshot || stateAt(t);
+  if (!snapshot) for(const m of moons) if(!m.body) m.mesh.visible = m.label.visible = false;
   const sun = sysPos(s, SUN), sunV = sysVel(s, SUN);
   const Rs = sunR();
   sunGroup.position.set(0, 0, 0);
@@ -639,11 +642,11 @@ function update(t) {
     const rel = sub(sysPos(s, i), sun), vel = sub(sysVel(s, i), sunV);
     // Planet = system barycentre minus the satellites' weighted offsets.
     let planetHelio = rel;
-    const mine = moons.filter(m => m.parent === i);
+    const mine = moons.filter(m => m.parent === i && (snapshot || m.body));
     const msum = SYS_M[i];
-    const offsets = mine.map(m => moonRel(m, t));
-    offsets.forEach((o, k) => { planetHelio = addv(planetHelio, o, -GM[mine[k].body] / msum); });
-    const c = conic(rel, vel, GM[SUN] + SYS_M[i]);
+    const offsets = mine.map(m => snapshot ? sub(sysPos(s,m.index37),sysPos(s,i)) : moonRel(m, t));
+    if (!snapshot) offsets.forEach((o, k) => { planetHelio = addv(planetHelio, o, -GM[mine[k].body] / msum); });
+    const c = conic(rel, vel, GM[SUN] + (snapshot ? GM[i] : SYS_M[i]));
     live.pos[i] = planetHelio; live.conic[i] = c;
 
     const R = planetR(i);
@@ -739,7 +742,9 @@ function setInfo() {
   const r1 = norm(live.pos[i]);
   const r2 = norm(sub(live.pos[i], scale(c.P, -2 * c.a * c.e)));
   const realR = RADIUS_KM[i] / AU, k = planetR(i) / (S * realR);
+  const names = moons.filter(m => m.parent === i && (snapshot || m.body)).map(m => m.name);
   el.innerHTML = `<h2>${PLANET[i]}</h2>
+    ${names.length ? '<p class="muted">Спутники ('+names.length+') · '+names.join(' · ')+'</p>' : ''}
     <table>
       <tr><td>Большая полуось a</td><td class="r">${fmt(c.a, 4)} а.е.</td></tr>
       <tr><td>Эксцентриситет e</td><td class="r">${fmt(c.e, 5)}</td></tr>
@@ -762,11 +767,53 @@ function setLegend() {
 function press(id, on) { $(id).setAttribute('aria-pressed', String(on)); }
 
 const slider = $('slider'), dateEl = $('date');
-function setSim(t, fromSlider = false) {
-  sim = Math.max(-DAYS, Math.min(DAYS, t));
-  if (!fromSlider) slider.value = String(Math.round(sim));
-  dateEl.textContent = iso(sim);
+// sim is always the displayed epoch. A seek may be ahead of the visible frame.
+let worker, snapshot, serial = 0, pending = false, target = 0;
+const mode = $('solver'), report = $('difference');
+function failOrbit() {
+  pending = playing = false;
+  worker?.terminate(); worker = null;
+  press('play', false); $('play').textContent = '▶ Пуск';
+  report.textContent = 'Ошибка WASM. Выберите 9 центров для просмотра архивной модели.';
 }
+function setSim(t, fromSlider = false) {
+  target = Math.max(-DAYS, Math.min(DAYS, t));
+  const id = ++serial;
+  if (!fromSlider) slider.value = String(Math.round(target));
+  dateEl.textContent = iso(target);
+  if (mode.value === '9') {
+    worker?.terminate(); worker = null;
+    if (!playing || snapshot) cur = null;
+    snapshot = null; pending = false; sim = target;
+    report.textContent = 'Архив · 9 центров масс и 16 спутников по Кеплеру';
+    return;
+  }
+  pending = true;
+  if (!playing || !snapshot) report.textContent = 'Расчёт 37 тел · ' + iso(target);
+  if (!worker) {
+    worker = new Worker('./orbit-worker.js', {type:'module'});
+    worker.onerror = failOrbit;
+    worker.onmessage = ({data}) => {
+      if (data.id !== serial) return;
+      if (data.error) return failOrbit();
+      sim = data.day; pending = false;
+      snapshot = {p:data.frame.subarray(0,111), v:data.frame.subarray(111)};
+      // Compare Earth centres, subtract lunar recoil from the archived barycentre.
+      const legacy = advance(anchorState(Math.round(sim / YEAR)), sim);
+      const moon = t => moonRel(MOONS[0], t, Math.round(sim / YEAR));
+      const dv = scale(sub(moon(sim + 1e-4), moon(sim - 1e-4)), 5000);
+      const delta = (get, offset) => {
+        const heliocentric = s => sub(get(s,2), get(s,SUN));
+        return norm(sub(heliocentric(snapshot), addv(heliocentric(legacy),offset,-GM[9]/SYS_M[2])));
+      };
+      report.textContent = 'Земля относительно Солнца · Δr ' + (delta(sysPos,moon(sim))*AU).toFixed(2)
+        + ' км · Δv ' + (delta(sysVel,dv)*AU*1000/86400).toFixed(3) + ' м/с · к архиву';
+    };
+  }
+  worker.postMessage({id, day:target});
+}
+mode.onchange = () => setSim(target);
+$('epoch').onclick = () => setSim(0);
 slider.addEventListener('input', () => setSim(Number(slider.value), true));
 $('pick').addEventListener('change', e => {
   const ms = Date.parse(e.target.value + 'T12:00:00Z');
@@ -836,7 +883,7 @@ function runCheck(year) {
   const res = yearCheck(year);
   const rows = res.rows.map(r => `<tr><td>шаг ${fmt(r.h, 3)} сут</td><td class="r">|ΔE/E| ≤ ${r.drift.toExponential(1)}</td><td class="r">${PLANET[r.who]}: ${fmt(r.worst, 0)} км</td></tr>`).join('');
   $('checkTable').innerHTML = `<tr><td colspan="3" class="muted">Год ${res.year} → ${res.year + 1} (${iso(res.year * YEAR)} → ${iso((res.year + 1) * YEAR)})</td></tr>
-    <tr><td></td><td class="r">дрейф энергии</td><td class="r">худшее отклонение от anchors.bin</td></tr>${rows}
+    <tr><td></td><td class="r">дрейф энергии</td><td class="r">худшее отклонение от anchors.json</td></tr>${rows}
     <tr><td colspan="3" class="muted" style="font-size:13px">Если отклонение почти не меняется при вдвое меньшем шаге, то это не ошибка шага. Это разница моделей: здесь спутники слиты с планетой в точку, а в Rust они отдельные тела с J2 и галактическим приливом.</td></tr>`;
 }
 $('recheck').onclick = () => runCheck(Math.floor(sim / YEAR));
@@ -862,7 +909,7 @@ async function start() {
   MEMBERS = Array.from({length: 9}, (_, k) => [k, ...MOONS.filter(m => m.parent === k).map(m => m.body)]);
   SYS_M = MEMBERS.map(list => list.reduce((s, i) => s + GM[i], 0));
   resize();
-  setSim((Date.now() - J2000_MS) / 86400000);
+  setSim(location.hash === '#epoch' ? 1 : 0);
   update(sim);
   view.focus = 'all';
   frame();
@@ -873,9 +920,9 @@ async function start() {
   renderer.setAnimationLoop(() => {
     const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000);
     last = now;
-    if (playing) {
+    if (playing && !pending) {
       setSim(sim + Number($('speed').value) * dt);
-      if (Math.abs(sim) >= DAYS) { playing = false; press('play', false); $('play').textContent = '▶ Пуск'; }
+      if (Math.abs(target) >= DAYS) { playing = false; press('play', false); $('play').textContent = '▶ Пуск'; }
     }
     const before = focusPoint();
     const s = update(sim);
@@ -889,11 +936,13 @@ async function start() {
     controls.update();
     renderer.render(scene, camera);
     labelRenderer.render(scene, camera);
-    if ((infoTick = (infoTick + 1) % 10) === 0) {
+    if (snapshot) {
+        $('hud').textContent = iso(sim) + ' · J2000 ' + (sim<0?'':'+') + sim.toFixed(4) + ' сут TDB · 37 тел · WASM · h = 1/128 сут';
+    } else if (mode.value==='9') {
       const dE = Math.abs((energy(s) - startE) / startE);
       $('hud').textContent = `${iso(sim)}  ·  Ньютон + 1PN Солнца, 9 тел, Йошида-6, h ≤ 0,5 сут  ·  |ΔE/E| от точки ${iso(startT)}: ${dE.toExponential(1)}`;
-      setInfo();
-    }
+    } else $('hud').textContent = 'Предварительный вид · 9 центров';
+    if ((infoTick = (infoTick + 1) % 10) === 0) setInfo();
   });
 }
 start().catch(e => { $('err').style.display = 'flex'; $('err').textContent = 'Не удалось загрузить данные: ' + e.message; console.error(e); });

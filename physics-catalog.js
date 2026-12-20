@@ -32,7 +32,7 @@ function card(model){
     for(const cell of cells)cell.textContent='—';
     state.textContent='Расчёт…';element.dataset.state='running';button.textContent='Отменить';
     try{
-      task=new Worker('./physics-check.js?v=1.1.0',{type:'module'});
+      task=new Worker('./physics-check.js?v=1.2.0',{type:'module'});
       task.onmessage=({data})=>{
         if(request!==token || data.request!==request)return;
         if(!data.values)return end('error','Ошибка расчёта');
@@ -48,9 +48,9 @@ function card(model){
   };
 }
 try{
-  const load=async file=>(await fetch(file+'?v=1.1.0')).json();
+  const load=async file=>(await fetch(file+'?v=1.2.0')).json();
   const [catalog,profile]=await Promise.all([load('physics-catalog.json'),load('physics-profile.json')]);
-  if(catalog.schema_version!==2||catalog.release!=='1.1.0')throw Error('schema');
+  if(catalog.schema_version!==2||catalog.release!=='1.2.0')throw Error('schema');
   const required=new Set(Object.entries(profile).flatMap(([id,p])=>p.required.map(k=>id+'-'+k)));
   for(const m of catalog.models){
     const p=profile[m.id];

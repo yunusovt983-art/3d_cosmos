@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "release": "1.1.0",
+  "release": "1.2.0",
   "models": [
     {
       "id": "galaxy",
@@ -401,6 +401,52 @@
           "unit": "k/c",
           "value": 1728.5632224908043,
           "atol": 1e-05
+        }
+      ]
+    },
+    {
+      "id": "orbit",
+      "scenario_id": "epoch",
+      "model_version": "1.0.0",
+      "abi": 1,
+      "title": "Солнечная система · 37 тел",
+      "kernel": "orbit::nbody",
+      "adapter": "orbit_web",
+      "desktop": "Солнечная система",
+      "page": "solar.html#epoch",
+      "assets": [
+        "solar.js",
+        "orbit-worker.js",
+        "orbit-core.js"
+      ],
+      "scenario": "J2000 + 1 сутки TDB · барицентр",
+      "input": {
+        "day_tdb": 1
+      },
+      "reference": [
+        {
+          "key": "earth_x",
+          "unit": "а.е.",
+          "value": -0.20144592116785726,
+          "atol": 1e-10
+        },
+        {
+          "key": "saturn_y",
+          "unit": "а.е.",
+          "value": 6.571074727654339,
+          "atol": 1e-10
+        },
+        {
+          "key": "janus_z",
+          "unit": "а.е.",
+          "value": -0.3684542384026832,
+          "atol": 1e-10
+        },
+        {
+          "key": "triton_vx",
+          "unit": "а.е./сут",
+          "value": 0.004703568955795409,
+          "atol": 1e-10
         }
       ]
     }

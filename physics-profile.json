@@ -238,5 +238,35 @@
     "inputs": [
       "geometry_profile"
     ]
+  },
+  "orbit": {
+    "adapter": "orbit_web",
+    "kernel": "orbit::nbody",
+    "abi": 1,
+    "version": "1.0.0",
+    "fields": [
+      [
+        "earth_x",
+        "а.е."
+      ],
+      [
+        "saturn_y",
+        "а.е."
+      ],
+      [
+        "janus_z",
+        "а.е."
+      ],
+      [
+        "triton_vx",
+        "а.е./сут"
+      ]
+    ],
+    "required": [
+      "epoch"
+    ],
+    "inputs": [
+      "day_tdb"
+    ]
   }
 }

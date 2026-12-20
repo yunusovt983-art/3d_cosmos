@@ -6,6 +6,11 @@ async function astro(method,...args){
   return values;
 }
 const adapters={
+  async orbit(p){
+    const {OrbitRun}=await import("./orbit-core.js");
+    const run=new OrbitRun();
+    try{const a=run.advance(p.day_tdb);if(a.length!==222)throw Error("epoch");return [a[6],a[16],a[59],a[219]]}finally{run.free()}
+  },
   blackhole: p=>astro('radii',p.mass_kg,p.spin_m),
   stellar: p=>p.stellar_profile==='uniform-v1'&&astro('stellar'),
   geometry: p=>p.geometry_profile==='orbit-v1'&&astro('geometry'),
