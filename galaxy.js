@@ -3,6 +3,7 @@
 // Physics: Galactic potential ported from crates/harness_ide/src/solar/dynamics.rs,
 // photon orbits u'' + u = 3Mu² integrated per pixel in the fragment shader.
 import * as THREE from 'three';
+import {phase_v1 as armPhase, phases, parameters_v1} from './galaxy-core.js?v=1';
 
 {
 // ---------- constants (SI) ----------
@@ -18,11 +19,10 @@ const KPC_KM = 648000000 / Math.PI * 149597870.7;
 const KM_S = 365.25 * 86400 * 1e6 / KPC_KM;            // (km/s) → kpc/Myr
 const MU = 132712440041.279419 * KM_S * KM_S / KPC_KM; // G in kpc³/Myr²/Msun
 const DISTANCE = 8.122, HEIGHT = 0.0208;
-const ARMS = 4, PATTERN = 25, OMEGA = PATTERN * KM_S, PITCH = 15.5 * Math.PI / 180;
+const [ARMS, OMEGA, PITCH] = parameters_v1();
 const SCALE = 2.6, THICK = 0.3, DENSITY = 3.9e7;
 const BAR_SPEED = 40, BAR_R = 5, BAR_OMEGA = BAR_SPEED * KM_S;
 
-const armPhase = (r, t) => Math.PI / 2 + 20 * Math.PI / 180 + OMEGA * t - Math.log(r / 8) / Math.tan(PITCH);
 const barAngle = t => -28 * Math.PI / 180 - BAR_OMEGA * t;
 
 function background([x, y, z]) {
@@ -255,7 +255,8 @@ function galaxyRows() {
       const R = -SCALE * Math.log(rnd() * rnd() + 1e-12);
       if (R < Rmin || R > 17) continue;
       const phi = rnd() * 2 * Math.PI;
-      if (rnd() > accept((1 + Math.cos(gammaAt(R, phi))) / 2, gammaAt(R, phi), R)) continue;
+      const gamma = gammaAt(R, phi);
+      if (rnd() > accept((1 + Math.cos(gamma)) / 2, gamma, R)) continue;
       const z = thick * Math.atanh(2 * rnd() * 0.999 - 0.999);
       const c = col(R);
       out.push({ o: [R, phi, z, size * (0.6 + 0.8 * rnd())], w: [omegaStar(R), OMEGA], c });
@@ -288,6 +289,20 @@ const scene0 = new THREE.Scene();
 const galaxy = galaxyRows();
 const stars0 = cloud(galaxy.rows), dust0 = cloud(galaxy.dust, true);
 scene0.add(stars0, dust0);
+// Same logarithmic samples as GPUI paint_arms. Inertial azimuth = π/2 − phase.
+const radii = Float64Array.from({length: 241}, (_, i) => 2.6 * Math.exp(1.68 * i / 240));
+const angles = phases(1, radii.length, radii, 0);
+const ridges = new THREE.Group();
+for (let k = 0; k < ARMS; k++) {
+  const points = Array.from(angles, (phase, i) => {
+    const a = phase + 2 * Math.PI * k / ARMS;
+    return new THREE.Vector3(radii[i] * Math.cos(a), 0, radii[i] * Math.sin(a));
+  });
+  const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),
+    new THREE.LineBasicMaterial({color: 0x90dafa, transparent: true, opacity: 0.52, depthWrite: false}));
+  ridges.add(line);
+}
+scene0.add(ridges);
 const core0 = glowSprite('rgba(255,214,150,0.9)', 5.5); core0.userData.size = 5.5; scene0.add(core0);
 const path = sunPath();
 const toScene = ([x, y, z]) => new THREE.Vector3(y, z, x); // dynamics.rs renderer order (Y, Z, X)
@@ -663,7 +678,7 @@ fetch('galaxy-data/equations/index.json').then(r => r.json()).then(d => {
 // ---------- info card ----------
 let infoLayer = -1;
 const INFO = [
-  ['Млечный Путь', 'Звёзды выбраны по плотности экспоненциального диска с 4 логарифмическими рукавами, балджу Хернквиста и перемычке. Жёлтая линия — путь Солнца за прошедшие 250 млн лет, голубая — на 250 млн лет вперёд в потенциале dynamics.rs.'],
+  ['Млечный Путь', 'Голубые линии в режиме узора показывают гребни рукавов. Фаза отсчитывается от +Y к +X. Звёзды выбраны по плотности экспоненциального диска с 4 логарифмическими рукавами, балджу Хернквиста и перемычке. Жёлтая линия — путь Солнца за прошедшие 250 млн лет, голубая — на 250 млн лет вперёд в потенциале dynamics.rs.'],
   ['Ядро Галактики', 'Ядерное звёздное скопление (~2,5·10⁷ M☉, r_eff ≈ 4 пк), околоядерный диск газа 1,5–4 пк и диск молодых звёзд внутри 0,5 пк. Внутри радиуса влияния r_h = GM/σ² звёзды движутся уже вокруг чёрной дыры.'],
   ['Звезда S2', 'Орбита по элементам GRAVITY 2020, вид как с Земли: север вверх, восток влево. Каждый оборот перицентр поворачивается на Δφ ≈ 12′ (ОТО). Ползунок «Прецессия S2» усиливает поворот, чтобы стала видна розетка.'],
   ['Стрелец A*', 'Каждый пиксель — луч, проинтегрированный назад по уравнению u″ + u = 3Mu². Тёмный круг — тень (b < 3√3 M). Тонкое кольцо по её краю — лучи, сделавшие оборот у фотонной сферы. Над и под тенью видна обратная сторона диска, поднятая линзированием.'],
@@ -671,7 +686,7 @@ const INFO = [
 function updateInfo(layer) {
   const s = sunAt(st.t), R = Math.hypot(s.p[0], s.p[1]), sp = Math.hypot(...s.v) / KM_S;
   const rows = [
-    [row('Солнце: R', `${num(R, 4)} кпк`), row('Солнце: z', `${num(s.p[2] * 1e3, 3)} пк`), row('Скорость', `${num(sp, 4)} км/с`), row('Поворот рукавов', `${num(((-OMEGA * st.t * 180 / Math.PI) % 360 + 360) % 360, 3)}°`), row('Поворот бара', `${num(((-BAR_OMEGA * st.t * 180 / Math.PI) % 360 + 360) % 360, 3)}°`)],
+    [row('Солнце: R', `${num(R, 4)} кпк`), row('Солнце: z', `${num(s.p[2] * 1e3, 3)} пк`), row('Скорость', `${num(sp, 4)} км/с`), row('Фаза при 8 кпк', (armPhase(8, st.t) * 180 / Math.PI).toFixed(2) + '°'), row('Поворот в плоскости XY', `${num(((-OMEGA * st.t * 180 / Math.PI) % 360 + 360) % 360, 3)}°`), row('Поворот бара', `${num(((-BAR_OMEGA * st.t * 180 / Math.PI) % 360 + 360) % 360, 3)}°`)],
     [row('Радиус влияния GM/σ², σ = 100 км/с', `${num(4.30091e-3 * MBH / 1e4, 3)} пк`), row('v_c на 1 пк (дыра)', `${num(Math.sqrt(4.30091e-3 * MBH / 1), 3)} км/с`), row('Звёзд в скоплении', '~10⁷')],
     null,
     [row('Камера', `${num(Math.pow(10, st.L) / RG, 3)} M`), row('Тень, радиус b<sub>c</sub>', `${num(Math.sqrt(27), 4)} M`), row('Внутренний край диска', '6 M (ISCO)'), row('Внешний край диска', '24 M')],
@@ -771,6 +786,8 @@ function frame(now) {
         else if (o.material && o.isLine) o.material.opacity = (o.userData.op ??= o.material.opacity) * a;
       });
       if (i === 0) {
+        ridges.visible = st.mode === 0;
+        ridges.rotation.y = armPhase(8, 0) - armPhase(8, st.t);
         const s = sunAt(st.t), v = toScene(s.p);
         sun0.position.copy(v); sun0.scale.setScalar(Math.max(0.25, d * 0.018));
         place(lb.sun, v, a); place(lb.bar, toScene([BAR_R * 0.8 * Math.cos(barAngle(st.mode ? 0 : st.t)), BAR_R * 0.8 * Math.sin(barAngle(st.mode ? 0 : st.t)), 0]), a * smooth(1.5, 2.5, Math.log10(d) + 1.5));
