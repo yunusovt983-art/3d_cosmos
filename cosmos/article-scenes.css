@@ -1,0 +1,60 @@
+.figure .scene-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  border-radius: 12px;
+}
+.scene-preview span, .scene-actions button, .scene-progress {
+  border: 1px solid #ffffff55;
+  background: #101520ed;
+  color: #fff;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font: 500 14px/1.35 "IBM Plex Sans", system-ui, sans-serif;
+  box-shadow: 0 2px 12px #0003;
+}
+.scene-preview span { position: absolute; right: 12px; bottom: 12px; }
+.scene-preview:hover span, .scene-actions button:hover { background: #303e54; }
+.scene-preview:focus-visible, .scene-actions button:focus-visible { outline: 3px solid #76caff; outline-offset: 3px; }
+html.article-open, html.article-open body { overflow: hidden; overscroll-behavior: none; }
+.article-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: #030306;
+  overflow: hidden;
+  color-scheme: dark;
+}
+.article-viewer iframe, .article-viewer img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  border: none;
+}
+.article-viewer [hidden] { display: none; }
+.scene-actions {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+.scene-actions button { min-height: 44px; cursor: pointer; }
+.scene-progress {
+  position: absolute;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  text-align: center;
+}

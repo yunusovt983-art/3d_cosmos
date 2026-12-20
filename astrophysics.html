@@ -196,6 +196,8 @@ code{font:13px var(--mono);overflow-wrap:anywhere}
   ]
 }
   </script>
+<link rel="stylesheet" href="cosmos/article-scenes.css">
+<script type="module" src="cosmos/article-scenes.js"></script>
 </head>
 <body>
 <main class="wrap">
@@ -254,7 +256,7 @@ code{font:13px var(--mono);overflow-wrap:anywhere}
     <div class="tex" data-display="1" data-tex="\theta_{\mathrm{sh}}\approx\frac{2\sqrt{27}\,GM}{c^2D}"></div>
     <p>Для Sgr A* на расстоянии 8,277 кпк это около 53 мкс дуги; EHT 2022 измерил кольцо <span class="tex" data-tex="51{,}8\pm2{,}3"></span> мкс. У Керра при безразмерном спине 0,998 прямая ISCO сжимается примерно до <span class="tex" data-tex="1{,}24\,GM/c^2"></span>. Орбита звезды S2 вблизи Sgr A* даёт ту же теорию через прецессию перицентра <span class="tex" data-tex="\Delta\varphi=6\pi GM/[c^2a(1-e^2)]"></span> — около 12′ за оборот.</p>
     <figure class="figure">
-      <img src="cosmos/astrophysics-feature.webp" width="1280" height="757" alt="Сцена Harness 3D: тень чёрной дыры Стрелец A*, линзированный аккреционный диск и контур Шварцшильда" loading="lazy">
+      <img data-scene="blackhole" src="cosmos/astrophysics-feature.webp" width="1280" height="757" alt="Сцена Harness 3D: тень чёрной дыры Стрелец A*, линзированный аккреционный диск и контур Шварцшильда" loading="lazy">
       <figcaption>Сцена «Галактика и чёрная дыра»: камера у <span class="tex" data-tex="15\,r_s"></span>, показаны тень, фотонное кольцо и линзированный диск. Сцена считает трассировку луча в метрике Шварцшильда; тонкий диск — модель.</figcaption>
     </figure>
     <h3>Ещё два числа</h3>
@@ -269,7 +271,7 @@ code{font:13px var(--mono);overflow-wrap:anywhere}
     <div class="tex" data-display="1" data-tex="\frac{v_c^2(R)}{R}=\frac{\partial\Phi}{\partial R}\bigg|_{z=0},\qquad v_c(R)=\sqrt{R\frac{\partial\Phi}{\partial R}}"></div>
     <p>Модель сцены складывает потенциал из ядра и балджа Хернквиста, диска Миямото–Нагаи и гало NFW. Диск и гало различаются формой: у NFW плотность <span class="tex" data-tex="\rho\propto (r/r_s)^{-1}(1+r/r_s)^{-2}"></span>, она падает медленно. В окрестности Солнца расчётная скорость около 229,6 км/с (скриншот ниже) — сравнимо с измерением Eilers et al. 2019, около <span class="tex" data-tex="229\ \text{км/с}"></span> на <span class="tex" data-tex="R_0=8{,}277\ \text{кпк}"></span>.</p>
     <figure class="figure">
-      <img src="cosmos/astrophysics-galaxy.webp" width="1280" height="757" alt="Сцена «Млечный Путь» Harness 3D: спиральные рукава, перемычка, путь Солнца и кривая вращения" loading="lazy">
+      <img data-scene="galaxy" src="cosmos/astrophysics-galaxy.webp" width="1280" height="757" alt="Сцена «Млечный Путь» Harness 3D: спиральные рукава, перемычка, путь Солнца и кривая вращения" loading="lazy">
       <figcaption>Сцена «Млечный Путь»: четыре логарифмических рукава, балдж Хернквиста и перемычка. В таблице справа — скорость 229,6 км/с и радиус Солнца 8,834 кпк.</figcaption>
     </figure>
     <p>Если бы вся масса была в видимом диске, <span class="tex" data-tex="v_c"></span> падала бы как <span class="tex" data-tex="R^{-1/2}"></span> за его краем. Почти плоская кривая требует дополнительной массы в гало. Это вывод в рамках ньютоновской гравитации после вычитания видимой материи; он называют аргументом за тёмную материю, но сама кривая не говорит, из каких частиц состоит гало.</p>

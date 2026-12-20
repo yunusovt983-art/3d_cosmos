@@ -443,6 +443,15 @@ const LEVELS = [
 
 // ---------- state & controls ----------
 const st = { L: 21, az: Math.PI + 0.5, el: 0.62, t: 0, ts2: 2018.0, tbh: 0, play: true, mode: 0, prec: 20, spin: 0.9, kerr: true, anim: null };
+// The article opens just the requested layer inside its fullscreen viewer.
+const articleScene = new URLSearchParams(location.search).get('scene');
+if (articleScene === 'galaxy' || articleScene === 'blackhole') {
+  Object.assign(st, LEVELS[articleScene === 'blackhole' ? 3 : 0]);
+  if (articleScene === 'galaxy' && innerWidth < innerHeight) st.L = 21.1;
+  stage.classList.add('scene-expanded');
+  document.documentElement.classList.add('scene-locked');
+  stage.querySelector('.scene-toggle')?.remove();
+}
 const zoom = $('zoom'), timeIn = $('time');
 const press = (b, on) => b.setAttribute('aria-pressed', on);
 function goTo(level, seconds) {
