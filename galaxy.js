@@ -1,9 +1,12 @@
 // Galaxy → Sgr A* on one page. Layers are drawn in their own units
 // (kpc, pc, au, M = GM/c²) and cross-faded by log10 of the camera distance.
-// Physics: Galactic potential ported from crates/harness_ide/src/solar/dynamics.rs,
+// Physics: Galactic dynamics from math_physics::galaxy via WASM,
 // photon orbits u'' + u = 3Mu² integrated per pixel in the fragment shader.
 import * as THREE from 'three';
-import {phase_v1 as armPhase, phases, parameters_v1} from './galaxy-core.js?v=1';
+import {
+  phase_v1 as armPhase, phases, parameters_v1, orbit_parameters_v1,
+  bar_angle_v1 as barAngle, rotation_v1, circular_speed_v1, sun_v1, trajectory_v1,
+} from './galaxy-core.js?v=2';
 
 {
 // ---------- constants (SI) ----------
@@ -14,81 +17,12 @@ const RG = MBH * GMSUN / C / C;                         // GM/c² in metres
 const RS = 2 * RG;
 const MUAS = 180 / Math.PI * 3600e6;
 
-// ---------- Galactic model, units kpc / Myr / Msun (dynamics.rs) ----------
-const KPC_KM = 648000000 / Math.PI * 149597870.7;
-const KM_S = 365.25 * 86400 * 1e6 / KPC_KM;            // (km/s) → kpc/Myr
-const MU = 132712440041.279419 * KM_S * KM_S / KPC_KM; // G in kpc³/Myr²/Msun
-const DISTANCE = 8.122, HEIGHT = 0.0208;
-const [ARMS, OMEGA, PITCH] = parameters_v1();
-const SCALE = 2.6, THICK = 0.3, DENSITY = 3.9e7;
-const BAR_SPEED = 40, BAR_R = 5, BAR_OMEGA = BAR_SPEED * KM_S;
-
-const barAngle = t => -28 * Math.PI / 180 - BAR_OMEGA * t;
-
-function background([x, y, z]) {
-  const r = Math.hypot(x, y, z);
-  const halo = MU * 5.4e11, rs = 15.62, lg = Math.log1p(r / rs);
-  let k = -halo * (lg - r / (r + rs)) / r ** 3;
-  for (const [m, c] of [[1.71e9, 0.07], [5e9, 1]]) k -= MU * m / (r * (r + c) ** 2);
-  const h = Math.hypot(z, 0.28), a = 3 + h, d = Math.hypot(Math.hypot(x, y), a), f = -MU * 6.8e10 / d ** 3;
-  return [x * k + f * x, y * k + f * y, z * k + f * z * a / h];
-}
-function spiral([x, y, z], t) {
-  const r = Math.hypot(x, y), m = ARMS;
-  const gamma = m * (Math.atan2(y, x) + armPhase(r, t) - Math.PI / 2);
-  const sin = Math.sin(gamma), cos = Math.cos(gamma);
-  const k = m / (r * Math.sin(PITCH)), q = k * THICK, b = 1 + 0.4 * q, beta = q * b;
-  const num = 1 + q + 0.3 * q * q, d = num / (1 + 0.3 * q), u = z / (THICK * b);
-  const ls = -Math.log(Math.cosh(u));
-  const amp = 4 * Math.PI * MU * THICK * DENSITY * Math.exp(-r / SCALE + beta * ls) / (k * d);
-  const dld = (1 + 0.6 * q) / num - 0.3 / (1 + 0.3 * q);
-  const dla = -1 / SCALE + (1 + q * dld - q * (1 + 0.8 * q) * ls - beta * Math.tanh(u) * u * 0.4 * q / b) / r;
-  const radial = amp * (cos * dla + sin * m / (Math.tan(PITCH) * r));
-  const tangent = -amp * sin * m / r, vertical = -amp * cos * k * Math.tanh(u);
-  return [(radial * x - tangent * y) / r, (radial * y + tangent * x) / r, vertical];
-}
-function bar(p, t) {
-  const [x, y] = p, r = Math.hypot(...p), s = Math.sin(barAngle(t)), c = Math.cos(barAngle(t));
-  const u = c * x + s * y, v = c * y - s * x, q = (u * u - v * v) / (r * r);
-  const dq = [2 * (c * u + s * v), 2 * (s * u - c * v), 0];
-  let f, rf;
-  if (r >= BAR_R) { const k = (BAR_R / r) ** 3; f = -k; rf = 3 * k; } else { const k = (r / BAR_R) ** 3; f = k - 2; rf = 3 * k; }
-  const amp = 0.01 * (230 * KM_S) ** 2 * (DISTANCE / BAR_R) ** 3 / 3;
-  return [0, 1, 2].map(i => -amp * (f * dq[i] + (rf - 2 * f) * q * p[i]) / (r * r));
-}
-const field = (p, t) => { const a = background(p), b = spiral(p, t), c = bar(p, t); return [0, 1, 2].map(i => a[i] + b[i] + c[i]); };
-
-// Kick-drift-kick, same as dynamics.rs::advance. Samples every 1 Myr.
-function sunPath(limit = 250, h = 0.05) {
-  const out = new Map();
-  for (const sign of [1, -1]) {
-    let p = [-Math.sqrt(DISTANCE ** 2 - HEIGHT ** 2), 0, HEIGHT], v = [12.9, 245.6, 7.78].map(x => x * KM_S), t = 0;
-    const n = Math.round(limit / h), every = Math.round(1 / h), dt = sign * h;
-    out.set(0, { p: p.slice(), v: v.slice() });
-    for (let i = 1; i <= n; i++) {
-      const a0 = field(p, t);
-      const half = v.map((x, k) => x + a0[k] * dt / 2);
-      p = p.map((x, k) => x + half[k] * dt);
-      t += dt;
-      const a1 = field(p, t);
-      v = half.map((x, k) => x + a1[k] * dt / 2);
-      if (i % every === 0) out.set(Math.round(t), { p: p.slice(), v: v.slice() });
-    }
-  }
-  return out;
-}
-
-// Circular speed v_c = sqrt(R dΦ/dR) at z = 0, by component (km/s).
-function vc(R) {
-  const v2 = {
-    nucleus: MU * 1.71e9 * R / (R + 0.07) ** 2,
-    bulge: MU * 5e9 * R / (R + 1) ** 2,
-    disk: MU * 6.8e10 * R * R / (R * R + 3.28 ** 2) ** 1.5,
-    halo: MU * 5.4e11 * (Math.log1p(R / 15.62) - R / (R + 15.62)) / R,
-  };
-  const tot = Object.values(v2).reduce((a, b) => a + b, 0);
-  const s = x => Math.sqrt(x) / KM_S;
-  return { total: s(tot), nucleus: s(v2.nucleus), bulge: s(v2.bulge), disk: s(v2.disk), halo: s(v2.halo) };
+// Galactic XYZ in kpc and Myr. The same Rust model supplies the GPUI map.
+const [ARMS, OMEGA] = parameters_v1();
+const [KM_S, DISTANCE, SCALE, BAR_R, BAR_OMEGA, STEP] = orbit_parameters_v1();
+function vc(radius) {
+  const [total, nucleus, bulge, disk, halo] = rotation_v1(radius);
+  return {total, nucleus, bulge, disk, halo};
 }
 
 // ---------- Sgr A*: Schwarzschild / Kerr closed forms (units M) ----------
@@ -245,7 +179,7 @@ function glowSprite(color, size) {
 }
 
 // ---------- layer 0: Galaxy (kpc) ----------
-const omegaStar = R => vc(Math.max(R, 0.05)).total * KM_S / Math.max(R, 0.05);
+const omegaStar = R => circular_speed_v1(Math.max(R, 0.05)) * KM_S / Math.max(R, 0.05);
 function galaxyRows() {
   const rows = [], dust = [];
   const gammaAt = (R, phi) => ARMS * (phi + armPhase(R, 0) - Math.PI / 2);
@@ -304,12 +238,12 @@ for (let k = 0; k < ARMS; k++) {
 }
 scene0.add(ridges);
 const core0 = glowSprite('rgba(255,214,150,0.9)', 5.5); core0.userData.size = 5.5; scene0.add(core0);
-const path = sunPath();
+const path = trajectory_v1();
 const toScene = ([x, y, z]) => new THREE.Vector3(y, z, x); // dynamics.rs renderer order (Y, Z, X)
 const pathPts = [], pathCol = [];
-for (let t = -250; t <= 250; t++) {
-  const s = path.get(t); if (!s) continue;
-  pathPts.push(toScene(s.p));
+for (let i = 0; i < path.length; i += 7) {
+  const t = path[i];
+  pathPts.push(toScene(path.subarray(i+1, i+4)));
   const k = t < 0 ? 0.35 + 0.65 * (1 + t / 250) : 1;
   pathCol.push(...(t < 0 ? [1 * k, 0.85 * k, 0.4 * k] : [0.45, 0.85, 1]));
 }
@@ -319,9 +253,8 @@ const pathLine = new THREE.Line(pathGeo, new THREE.LineBasicMaterial({ vertexCol
 scene0.add(pathLine);
 const sun0 = glowSprite('rgba(255,236,170,1)', 0.9); scene0.add(sun0);
 function sunAt(t) {
-  const a = Math.floor(t), b = Math.min(a + 1, 250), f = t - a, A = path.get(a), B = path.get(b) || A;
-  const p = A.p.map((x, k) => x + (B.p[k] - x) * f), v = A.v.map((x, k) => x + (B.v[k] - x) * f);
-  return { p, v };
+  const state = sun_v1(t);
+  return {p: state.subarray(0, 3), v: state.subarray(3)};
 }
 
 // ---------- layer 1: nuclear star cluster (pc) ----------
@@ -678,7 +611,7 @@ fetch('galaxy-data/equations/index.json').then(r => r.json()).then(d => {
 // ---------- info card ----------
 let infoLayer = -1;
 const INFO = [
-  ['Млечный Путь', 'Голубые линии в режиме узора показывают гребни рукавов. Фаза отсчитывается от +Y к +X. Звёзды выбраны по плотности экспоненциального диска с 4 логарифмическими рукавами, балджу Хернквиста и перемычке. Жёлтая линия — путь Солнца за прошедшие 250 млн лет, голубая — на 250 млн лет вперёд в потенциале dynamics.rs.'],
+  ['Млечный Путь', 'Голубые линии в режиме узора показывают гребни рукавов. Фаза отсчитывается от +Y к +X. Звёзды выбраны по плотности экспоненциального диска с 4 логарифмическими рукавами, балджу Хернквиста и перемычке. Жёлтая линия — путь Солнца за прошедшие 250 млн лет, голубая — на 250 млн лет вперёд в общей модели Rust.'],
   ['Ядро Галактики', 'Ядерное звёздное скопление (~2,5·10⁷ M☉, r_eff ≈ 4 пк), околоядерный диск газа 1,5–4 пк и диск молодых звёзд внутри 0,5 пк. Внутри радиуса влияния r_h = GM/σ² звёзды движутся уже вокруг чёрной дыры.'],
   ['Звезда S2', 'Орбита по элементам GRAVITY 2020, вид как с Земли: север вверх, восток влево. Каждый оборот перицентр поворачивается на Δφ ≈ 12′ (ОТО). Ползунок «Прецессия S2» усиливает поворот, чтобы стала видна розетка.'],
   ['Стрелец A*', 'Каждый пиксель — луч, проинтегрированный назад по уравнению u″ + u = 3Mu². Тёмный круг — тень (b < 3√3 M). Тонкое кольцо по её краю — лучи, сделавшие оборот у фотонной сферы. Над и под тенью видна обратная сторона диска, поднятая линзированием.'],
@@ -686,7 +619,7 @@ const INFO = [
 function updateInfo(layer) {
   const s = sunAt(st.t), R = Math.hypot(s.p[0], s.p[1]), sp = Math.hypot(...s.v) / KM_S;
   const rows = [
-    [row('Солнце: R', `${num(R, 4)} кпк`), row('Солнце: z', `${num(s.p[2] * 1e3, 3)} пк`), row('Скорость', `${num(sp, 4)} км/с`), row('Фаза при 8 кпк', (armPhase(8, st.t) * 180 / Math.PI).toFixed(2) + '°'), row('Поворот в плоскости XY', `${num(((-OMEGA * st.t * 180 / Math.PI) % 360 + 360) % 360, 3)}°`), row('Поворот бара', `${num(((-BAR_OMEGA * st.t * 180 / Math.PI) % 360 + 360) % 360, 3)}°`)],
+    [row('Шаг интегратора', num(STEP * 1000) + ' тыс. лет'), row('Солнце: R', `${num(R, 4)} кпк`), row('Солнце: z', `${num(s.p[2] * 1e3, 3)} пк`), row('Скорость', `${num(sp, 4)} км/с`), row('Фаза при 8 кпк', (armPhase(8, st.t) * 180 / Math.PI).toFixed(2) + '°'), row('Поворот в плоскости XY', `${num(((-OMEGA * st.t * 180 / Math.PI) % 360 + 360) % 360, 3)}°`), row('Поворот бара', `${num(((-BAR_OMEGA * st.t * 180 / Math.PI) % 360 + 360) % 360, 3)}°`)],
     [row('Радиус влияния GM/σ², σ = 100 км/с', `${num(4.30091e-3 * MBH / 1e4, 3)} пк`), row('v_c на 1 пк (дыра)', `${num(Math.sqrt(4.30091e-3 * MBH / 1), 3)} км/с`), row('Звёзд в скоплении', '~10⁷')],
     null,
     [row('Камера', `${num(Math.pow(10, st.L) / RG, 3)} M`), row('Тень, радиус b<sub>c</sub>', `${num(Math.sqrt(27), 4)} M`), row('Внутренний край диска', '6 M (ISCO)'), row('Внешний край диска', '24 M')],

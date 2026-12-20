@@ -273,7 +273,7 @@ canvas.plot{width:100%;height:240px;display:block}
 
   <div class="grid">
     <div class="card"><div class="tag info">Кривая вращения</div>
-      <p style="margin-top:8px">v<sub>c</sub>(R) = √(R ∂Φ/∂R) при z = 0 для той же модели потенциала, что в <code>solar/dynamics.rs</code>: ядро и балдж Хернквиста, диск Миямото–Нагаи, гало NFW. Пунктир — аппроксимация измерений Eilers et al. 2019: 229 − 1,7 (R − R₀) км/с.</p>
+      <p style="margin-top:8px">v<sub>c</sub>(R) = √(R ∂Φ/∂R) при z = 0 для той же модели потенциала, что в <code>math_physics::galaxy</code>: ядро и балдж Хернквиста, диск Миямото–Нагаи, гало NFW. Пунктир — аппроксимация измерений Eilers et al. 2019: 229 − 1,7 (R − R₀) км/с.</p>
       <canvas class="plot" id="curve" aria-label="График кривой вращения"></canvas>
       <p class="src" id="curveNote"></p>
     </div>
@@ -296,7 +296,7 @@ canvas.plot{width:100%;height:240px;display:block}
       <div class="eq"><h3>Смещение частоты в тонком диске</h3><div class="tex" data-tex="g=\frac{\nu_{obs}}{\nu_{em}}=\frac{\sqrt{1-3M/r}}{\sqrt{1-2M/r_0}\,(1-\Omega\lambda)},\quad \Omega=\sqrt{\frac{M}{r^3}},\ \lambda=\frac{L_z}{E}"></div><div class="tex" data-tex="I_{obs}=g^4 I_{em},\qquad F(r)\propto \frac{1}{r^3}\Big(1-\sqrt{r_{isco}/r}\Big)"></div><p>Инвариант I<sub>ν</sub>/ν³ даёт g⁴ для полной яркости: приближающаяся сторона ярче.</p></div>
       <div class="eq"><h3>Прецессия перицентра S2</h3><div class="tex" data-tex="\Delta\varphi=\frac{6\pi GM}{c^2a(1-e^2)}\approx 12'\ \text{за оборот}"></div><p>Это та же формула, что даёт 43″ за век для Меркурия. Для S2 эффект в ~10⁴ раз больше за один оборот.</p></div>
       <div class="eq"><h3>Температура Хокинга</h3><div class="tex" data-tex="T_H=\frac{\hbar c^3}{8\pi G M k_B}\approx\frac{6{,}17\cdot10^{-8}\,\text{K}}{M/M_\odot}"></div><p id="hawkingNote">Для Sgr A* …</p></div>
-      <div class="eq"><h3>Галактика</h3><div class="tex" data-tex="\Sigma(R,\varphi)\propto e^{-R/R_d}\big[1+A\cos m(\varphi+\vartheta(R,t)-\tfrac{\pi}2)\big],\ \ \vartheta=\vartheta_0+\Omega_pt-\frac{\ln(R/8)}{\tan p}"></div><p>m = 4, угол закрутки p = 15,5°, R<sub>d</sub> = 2,6 кпк, Ω<sub>p</sub> = 25 км/с/кпк (Cox & Gómez 2002, как в <code>dynamics.rs</code>).</p></div>
+      <div class="eq"><h3>Галактика</h3><div class="tex" data-tex="\Sigma(R,\varphi)\propto e^{-R/R_d}\big[1+A\cos m(\varphi+\vartheta(R,t)-\tfrac{\pi}2)\big],\ \ \vartheta=\vartheta_0+\Omega_pt-\frac{\ln(R/8)}{\tan p}"></div><p>m = 4, угол закрутки p = 15,5°, R<sub>d</sub> = 2,6 кпк, Ω<sub>p</sub> = 25 км/с/кпк (Cox & Gómez 2002, как в <code>math_physics::galaxy</code>).</p></div>
     </div>
   </div>
 
@@ -339,7 +339,7 @@ canvas.plot{width:100%;height:240px;display:block}
         <li><b>Цвет и яркость диска по g.</b> Гравитационное красное смещение и эффект Доплера для кеплеровского вращения, яркость I ∝ g⁴, профиль потока Шакуры–Сюняева с нулевым моментом сил на ISCO.</li>
         <li><b>Контур тени Керра</b> по формулам Бардина (1973) для спина a и угла наклона камеры. Числа тени, горизонта и ISCO в таблице.</li>
         <li><b>Орбита S2</b> по элементам GRAVITY 2020; поворот перицентра Δφ = 6πGM/(c²a(1−e²)) за оборот.</li>
-        <li><b>Путь Солнца</b> за ±250 млн лет: схема «толчок–сдвиг–толчок» с шагом 0,05 млн лет в потенциале <code>dynamics.rs</code> (фон + 4 рукава + бар), начальные условия Astropy v4.0.</li>
+        <li><b>Путь Солнца</b> за ±250 млн лет: схема «толчок–сдвиг–толчок» с шагом 0,02 млн лет в потенциале <code>math_physics::galaxy</code> (фон + 4 рукава + бар), начальные условия Astropy v4.0.</li>
         <li><b>Кривая вращения</b> из того же потенциала.</li>
       </ul>
     </div>
@@ -368,7 +368,7 @@ canvas.plot{width:100%;height:240px;display:block}
   </div>
 
   <div class="card"><div class="tag warn">Как перенести в Studio на Rust</div>
-    <p style="margin-top:8px">Сейчас <code>solar/galaxy.rs</code> рисует путь Солнца в потенциале <code>dynamics.rs</code>, а у центра Галактики нет чёрной дыры. План — от чистых формул к GPU:</p>
+    <p style="margin-top:8px">Сейчас <code>solar/galaxy.rs</code> рисует путь Солнца в потенциале <code>math_physics::galaxy</code>, а у центра Галактики нет чёрной дыры. План — от чистых формул к GPU:</p>
     <ol class="plan">
       <li><b>Модуль <code>solar/galaxy/hole.rs</code> с чистыми функциями.</b> r<sub>s</sub>, r₊(a), ISCO по Бардину, радиусы фотонных орбит, критическая кривая тени, T<sub>H</sub>; на входе только M и a.<span class="chk">Проверка: при a = 0 тень круглая, b = √27 M с точностью 10⁻¹², ISCO = 6M; при a → M прямая ISCO → M; T<sub>H</sub>(M☉) = 6,17·10⁻⁸ K.</span></li>
       <li><b>Трассировка в WGSL на GPU.</b> Тот же интегратор u″ + u = 3Mu² во фрагментном или compute-шейдере через <code>gpu_surface</code>, по пикселю на поток.<span class="chk">Проверка: радиус края тени в пикселях совпадает с b<sub>c</sub>√(1−2M/r₀)/r₀ с точностью до пикселя; одна строка кадра совпадает с эталоном на CPU в f64.</span></li>
@@ -385,9 +385,9 @@ canvas.plot{width:100%;height:240px;display:block}
     <p style="margin-top:8px"><b>Граница.</b> Формула тени — для покоящейся чёрной дыры без спина. Спин меняет диаметр тени не больше чем на ~7% и сдвигает её центр до ~2M при виде с ребра: по одному снимку EHT спин пока не определить. Вещество вокруг (RIAF) светится иначе, чем тонкий диск здесь.</p>
     <p style="margin-top:8px"><b>Вопрос:</b> почему приближающаяся сторона диска ярче? <b>Ответ:</b> яркость меняется как g⁴, а у приближающейся стороны g &gt; 1 из-за эффекта Доплера.</p>
   </details>
-  <p class="muted" style="font-size:13px">Модель Галактики: Gala MilkyWayPotential v1, Cox &amp; Gómez 2002, Monari et al. (бар) — по <code>dynamics.rs</code>. Фаза четырёх рукавов и шаг спирали — из <code>math_physics::galaxy</code> (Rust / WebAssembly). three.js 0.160, KaTeX 0.16.11.</p>
+  <p class="muted" style="font-size:13px">Модель Галактики: Gala MilkyWayPotential v1, Cox &amp; Gómez 2002, Monari et al. (бар) — из <code>math_physics::galaxy</code> (Rust / WebAssembly). three.js 0.160, KaTeX 0.16.11.</p>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
-<script type="module" src="galaxy.js?v=8"></script>
+<script type="module" src="galaxy.js?v=9"></script>
 </body>
 </html>
