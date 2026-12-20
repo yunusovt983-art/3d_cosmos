@@ -263,7 +263,7 @@ st.varpi = 0; // accumulated perihelion shift on screen, radians
 
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
-  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.zoom = Math.min(1, w / h); camera.updateProjectionMatrix();
 }
 new ResizeObserver(resize).observe(canvas);
 

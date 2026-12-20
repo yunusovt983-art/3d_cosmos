@@ -298,7 +298,7 @@ function tileEntry(z, x, y) {
 function wantedTiles() {
   const out = [];
   if (!fmap || !surface.visible) { fmap?.regions.forEach((r) => (r.active = false)); return out; }
-  const k = canvas.clientHeight / (2 * Math.tan(camera.fov * DEG / 2)), cam = body.worldToLocal(camera.position.clone());
+  const k = camera.zoom * canvas.clientHeight / (2 * Math.tan(camera.fov * DEG / 2)), cam = body.worldToLocal(camera.position.clone());
   const size = (z, x, y) => {
     const { lon0, lat0, T } = tileBox(z, x, y), lat = lat0 - T / 2, lon = (lon0 + T / 2 + 360) % 360;
     const c = new THREE.Vector3(...dirOf(lat, lon)).multiplyScalar(1 + sampleH(lon / 360, 0.5 + lat / 180) / p.radius_km * st.ex);
@@ -447,7 +447,7 @@ const readEx = () => { st.ex = +$('ex').value; $('exOut').textContent = '×' + s
 $('spd').oninput = readSpd; $('ex').oninput = readEx; readSpd(); readEx();
 $('play').onclick = () => { st.playing = !st.playing; $('play').textContent = st.playing ? 'Пауза' : 'Пуск'; pressed('play', st.playing); };
 
-new ResizeObserver(() => { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }).observe(canvas);
+new ResizeObserver(() => { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.zoom = Math.min(1, w / h); camera.updateProjectionMatrix(); }).observe(canvas);
 
 let last = performance.now();
 const tmp = new THREE.Vector3();

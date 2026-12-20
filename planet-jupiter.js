@@ -322,7 +322,7 @@ const drawReso = (st, L) => {
 };
 
 // ---------- loop ----------
-const resize = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+const resize = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.zoom = Math.min(1, w / h); camera.updateProjectionMatrix(); };
 addEventListener('resize', resize); resize();
 const FLOW = 1.0; // flow-map window, days (stylized texture renewal)
 let last = performance.now(), phiNow = 180;

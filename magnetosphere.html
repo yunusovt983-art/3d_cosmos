@@ -196,10 +196,14 @@ a{color:var(--accent)}
   ]
 }
   </script>
+<link rel="stylesheet" href="cosmos/fullscreen.css">
+<script defer src="cosmos/fullscreen.js"></script>
 </head>
 <body>
+<div id="stage" class="magnetic-stage">
 <canvas id="gl" aria-label="3D-модель магнитосферы Земли"></canvas>
 <div id="labels"></div>
+</div>
 <div id="msg">Загрузка…</div>
 <button id="toggle" aria-expanded="true">Панель</button>
 

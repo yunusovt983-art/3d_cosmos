@@ -353,7 +353,7 @@ layer('lTex', (v) => sunMat.uniforms.useTex.value = v ? 1 : 0);
 
 function resize() {
   const w = stage.clientWidth, h = stage.clientHeight;
-  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.zoom = Math.min(1, w / h); camera.updateProjectionMatrix();
 }
 new ResizeObserver(resize).observe(stage); resize();
 
@@ -377,7 +377,7 @@ function frame(now) {
   controls.update();
   renderer.render(scene, camera);
   const lag = (omegaDeg(0) - omegaDeg(60)) * (days - markStart);
-  const pxR = 2 * Math.max(d - 1, 1e-4) * Math.tan(camera.fov * DEG / 2) / stage.clientHeight; // R per pixel under the camera
+  const pxR = 2 * Math.max(d - 1, 1e-4) * Math.tan(camera.fov * DEG / 2) / (stage.clientHeight * camera.zoom); // R per pixel under the camera
   const granPx = 1 / GRAN_SCALE / pxR;
   $('hud').innerHTML = `<b>t = ${fmt(days, 1)} сут</b><br>экватор: ${fmt(omegaDeg(0) * days / 360, 2)} оборота<br>отставание 60° от экватора: ${fmt(lag, 0)}°`
     + (fl > 0.02 ? `<br>вспышка: ${(fl * 100).toFixed(0)}% пика` : '') + `<br>высота ${fmt((d - 1) * S.R / 1e6, 3)} Мм, гранула 1 Мм ≈ ${fmt(granPx, 1)} px${granPx < 3 ? ' (усреднена)' : ''}<br>${fps.toFixed(0)} кадр/с`;

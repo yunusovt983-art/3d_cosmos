@@ -177,7 +177,7 @@ view('side');
 
 function resize() {
   const w = stage.clientWidth, h = stage.clientHeight;
-  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.zoom = Math.min(1, w / h); camera.updateProjectionMatrix();
 }
 addEventListener('resize', resize); resize();
 

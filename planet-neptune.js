@@ -214,7 +214,7 @@ function view(kind) {
   controls.target.set(0, 0, 0);
 }
 $('vNear').onclick = () => view('near'); $('vTriton').onclick = () => view('triton'); $('vEdge').onclick = () => view('edge');
-function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.zoom = Math.min(1, w / h); camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 function orient() {
   const p = V(pole(year)).normalize();

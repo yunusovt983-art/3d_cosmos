@@ -757,7 +757,7 @@ function hud() {
 function resize() {
   const w = stage.clientWidth, h = stage.clientHeight;
   renderer.setSize(w, h, false); labelRenderer.setSize(w, h);
-  camera.aspect = close.cam.aspect = w / h; camera.updateProjectionMatrix(); close.cam.updateProjectionMatrix();
+  camera.aspect = close.cam.aspect = w / h; camera.zoom = Math.min(1, w / h); camera.updateProjectionMatrix(); close.cam.updateProjectionMatrix();
 }
 new ResizeObserver(resize).observe(stage);
 resize();

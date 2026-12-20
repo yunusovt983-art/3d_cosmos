@@ -272,7 +272,7 @@ document.querySelectorAll('#modes button').forEach(b => b.onclick = () => setMod
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
   renderer.setSize(w, h, false);
-  camera.aspect = w / h; camera.updateProjectionMatrix();
+  camera.aspect = w / h; camera.zoom = Math.min(1, w / h); camera.updateProjectionMatrix();
 }
 new ResizeObserver(resize).observe($('stage'));
 
